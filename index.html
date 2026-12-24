@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salwa Ratu Ilayya U — Portofolio 2026</title>
+
+  <!-- Google Fonts: Poppins & Inter (asli Figma), Kalam (fallback Figma Hand), Alfa Slab One (fallback PORTOFOLIO) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@800&family=Kalam:wght@700&family=Poppins:ital,wght@1,300;1,800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SECTION 1: SLIDE ATAS (HERO) ===== -->
+  <section class="hero-section" id="home">
+    <!-- Background full-bleed agar tidak terpotong di layar lebar (1440px / 1920px) -->
+    <div class="hero-teal-band" aria-hidden="true"></div>
+    <div class="hero-fade-band" aria-hidden="true"></div>
+
+    <!-- Kanvas utama terkunci di rasio asli Figma: 1181.25 x 840 -->
+    <div class="hero-stage-wrapper">
+      <div class="hero-stage">
+
+        <!-- Gelembung Kaca (Rectangle 18 - 22) -->
+        <div class="bubble bubble-blue" aria-hidden="true"></div>
+        <div class="bubble bubble-cyan" aria-hidden="true"></div>
+        <div class="bubble bubble-pink" aria-hidden="true"></div>
+        <div class="bubble bubble-yellow" aria-hidden="true"></div>
+        <div class="bubble bubble-green" aria-hidden="true"></div>
+
+        <!-- Bagian Belakang Kotak Kuning (di belakang semua folder) -->
+        <svg class="box-back" viewBox="0 0 1181.25 840" aria-hidden="true">
+          <defs>
+            <linearGradient id="boxBackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="13%" stop-color="#FEE47B" />
+              <stop offset="75%" stop-color="#FFC53F" />
+            </linearGradient>
+          </defs>
+          <!-- Bibir belakang kotak yang mengintip di kiri folder 1 & kanan folder 4 -->
+          <path
+            d="M 125,463 Q 127,448 144,441 L 205,418 L 785,400 L 855,443 L 855,588 L 125,608 Z"
+            fill="url(#boxBackGrad)"
+          />
+          <!-- Bayangan lembut lipatan dalam di sudut kiri belakang -->
+          <path
+            d="M 125,463 Q 142,447 175,444 L 195,525 L 125,463 Z"
+            fill="rgba(217, 152, 24, 0.14)"
+          />
+        </svg>
+
+        <!-- ===== KUMPULAN FOLDER (Urutan z-index: belakang ke depan) ===== -->
+        <div class="folders-layer">
+
+          <!-- FOLDER 4: Digital Project (Hijau) -->
+          <a href="#digital-project" class="folder folder-4" aria-label="Digital Project">
+            <svg class="folder-shape" viewBox="0 0 213 300" aria-hidden="true">
+              <path
+                d="M 19,4 H 104 Q 116,4 121,16 L 128,31 Q 133,42 145,42 H 194 Q 209,42 209,57 V 281 Q 209,296 194,296 H 19 Q 4,296 4,281 V 19 Q 4,4 19,4 Z"
+                fill="#A4D6A4"
+                stroke="#6E936E"
+                stroke-width="4.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="tab-pill">SR - <em>04</em></span>
+
+            <!-- Kertas catatan berlubang spiral (Group 2) -->
+            <div class="f4-note-wrap">
+              <svg class="f4-notepad" viewBox="0 0 156 126" aria-hidden="true">
+                <defs>
+                  <mask id="notepadHoles">
+                    <rect width="156" height="126" fill="#fff" />
+                    <circle cx="9" cy="18" r="4" fill="#000" />
+                    <circle cx="9" cy="31" r="4" fill="#000" />
+                    <circle cx="9" cy="44" r="4" fill="#000" />
+                    <circle cx="9" cy="57" r="4" fill="#000" />
+                    <circle cx="9" cy="70" r="4" fill="#000" />
+                    <circle cx="9" cy="83" r="4" fill="#000" />
+                    <circle cx="9" cy="96" r="4" fill="#000" />
+                    <circle cx="9" cy="109" r="4" fill="#000" />
+                    <circle cx="9" cy="121" r="3.6" fill="#000" />
+                  </mask>
+                </defs>
+                <rect width="156" height="126" fill="#FFFCEF" mask="url(#notepadHoles)" />
+              </svg>
+              <!-- Klip kertas hijau (Vector 1 & Vector 2) -->
+              <svg class="f4-clip" viewBox="0 0 36 44" aria-hidden="true">
+                <path
+                  d="M 10,20 L 17,9 A 7,7 0 0 1 29,16 L 16,37 A 4.8,4.8 0 0 1 8,32 L 21,11"
+                  fill="none"
+                  stroke="#18A818"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div class="f4-text">
+                <span class="star-outline orange f4-star-1">☆</span>
+                <span>Digital<br />Project</span>
+                <span class="star-outline orange f4-star-2">☆</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- FOLDER 3: Personal Project (Marun) -->
+          <a href="#personal-project" class="folder folder-3" aria-label="Personal Project">
+            <svg class="folder-shape" viewBox="0 0 213 300" aria-hidden="true">
+              <path
+                d="M 19,4 H 104 Q 116,4 121,16 L 128,31 Q 133,42 145,42 H 194 Q 209,42 209,57 V 281 Q 209,296 194,296 H 19 Q 4,296 4,281 V 19 Q 4,4 19,4 Z"
+                fill="#761515"
+                stroke="#B37070"
+                stroke-width="4.4"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="tab-pill">SR - <em>03</em></span>
+
+            <!-- Label tiket sudut cekung (Group 6 / Rectangle 11 & 12) -->
+            <div class="f3-ticket-wrap">
+              <svg class="f3-ticket-svg" viewBox="0 0 176 76" aria-hidden="true">
+                <path
+                  d="M 8,0 H 168 A 8,8 0 0 0 176,8 V 68 A 8,8 0 0 0 168,76 H 8 A 8,8 0 0 0 0,68 V 8 A 8,8 0 0 0 8,0 Z"
+                  fill="#FFF4F4"
+                />
+                <path
+                  d="M 11,4.5 H 165 A 9.5,9.5 0 0 0 171.5,11 V 65 A 9.5,9.5 0 0 0 165,71.5 H 11 A 9.5,9.5 0 0 0 4.5,65 V 11 A 9.5,9.5 0 0 0 11,4.5 Z"
+                  fill="none"
+                  stroke="#761515"
+                  stroke-width="0.9"
+                  stroke-dasharray="3.2 2.4"
+                />
+              </svg>
+              <div class="f3-text">
+                <span>Personal</span>
+                <span class="f3-row-2"><em class="note-icon">♪</em> Project</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- FOLDER 2: Graphic Design (Pink) -->
+          <a href="#graphic-design" class="folder folder-2" aria-label="Graphic Design">
+            <svg class="folder-shape" viewBox="0 0 213 300" aria-hidden="true">
+              <path
+                d="M 19,4 H 104 Q 116,4 121,16 L 128,31 Q 133,42 145,42 H 194 Q 209,42 209,57 V 281 Q 209,296 194,296 H 19 Q 4,296 4,281 V 19 Q 4,4 19,4 Z"
+                fill="#FDB9C8"
+                stroke="#F6829B"
+                stroke-width="3.7"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="tab-pill">SR - <em>02</em></span>
+
+            <!-- Kartu dashed cream (Group 3 / Rectangle 9 & 10) -->
+            <div class="f2-card">
+              <div class="f2-card-inner">
+                <span class="f2-text">Graphic<br />Design</span>
+                <span class="f2-accent-star">*</span>
+                <svg class="f2-accent-arc" viewBox="0 0 26 24" aria-hidden="true">
+                  <path
+                    d="M 4,19 Q 17,18 20,4"
+                    fill="none"
+                    stroke="#B64913"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- FOLDER 1: About me (Oranye) -->
+          <a href="#about-me" class="folder folder-1" aria-label="About me">
+            <svg class="folder-shape" viewBox="0 0 213 300" aria-hidden="true">
+              <path
+                d="M 19,4 H 104 Q 116,4 121,16 L 128,31 Q 133,42 145,42 H 194 Q 209,42 209,57 V 281 Q 209,296 194,296 H 19 Q 4,296 4,281 V 19 Q 4,4 19,4 Z"
+                fill="#F26839"
+                stroke="#FFAF87"
+                stroke-width="3.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="tab-pill">SR - <em>01</em></span>
+
+            <!-- Label selotip hijau (Rectangle 13 - 15) -->
+            <div class="f1-label">
+              <span class="tape tape-tr" aria-hidden="true"></span>
+              <span class="tape tape-bl" aria-hidden="true"></span>
+              <span class="star-outline maroon f1-star-1">☆</span>
+              <span class="f1-text">About me</span>
+              <span class="star-outline maroon f1-star-2">☆</span>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Bagian Depan Kotak Kuning + Tulisan PORTOFOLIO (di depan semua folder) -->
+        <svg class="box-front" viewBox="0 0 1181.25 840" aria-label="Kotak Portofolio">
+          <defs>
+            <linearGradient id="boxFrontLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="18%" stop-color="#FEE47B" />
+              <stop offset="86%" stop-color="#FFC53F" />
+            </linearGradient>
+            <linearGradient id="boxFrontRight" x1="10%" y1="10%" x2="90%" y2="95%">
+              <stop offset="25%" stop-color="#FEE47B" />
+              <stop offset="78%" stop-color="#FFC53F" />
+            </linearGradient>
+            <radialGradient id="folioTextGrad" cx="72%" cy="32%" r="78%">
+              <stop offset="0%" stop-color="#BB4D4D" />
+              <stop offset="100%" stop-color="#552323" />
+            </radialGradient>
+            <!-- Lubang pegangan kotak (Exclude / Rectangle 17) agar folder oranye terlihat tembus -->
+            <mask id="leftFaceMask">
+              <rect width="1181.25" height="840" fill="#FFFFFF" />
+              <rect
+                x="196"
+                y="533.5"
+                width="90"
+                height="29"
+                rx="14.5"
+                fill="#000000"
+                transform="rotate(27.89 241 548)"
+              />
+            </mask>
+          </defs>
+
+          <!-- Sisi Kiri Kotak -->
+          <polygon
+            points="125,463 382,599 382,744 125,608"
+            fill="url(#boxFrontLeft)"
+            mask="url(#leftFaceMask)"
+          />
+          <!-- Sisi Kanan Kotak -->
+          <polygon
+            points="382,599 855,443 855,588 382,744"
+            fill="url(#boxFrontRight)"
+          />
+          <!-- Garis lipatan halus di sudut depan tengah -->
+          <line
+            x1="382"
+            y1="599"
+            x2="382"
+            y2="744"
+            stroke="rgba(210, 142, 20, 0.28)"
+            stroke-width="1.5"
+          />
+
+          <!-- Tulisan POR (Group 8: mengikuti kemiringan sisi kiri kotak) -->
+          <text
+            x="0"
+            y="0"
+            textLength="210"
+            lengthAdjust="spacingAndGlyphs"
+            font-family="'Alfa Slab One', Georgia, serif"
+            font-size="84"
+            fill="url(#folioTextGrad)"
+            transform="translate(148, 598) matrix(0.95, 0.503, -0.08, 1, 0, 0)"
+          >POR</text>
+
+          <!-- Tulisan TOFOLIO (Group 9: mengikuti kemiringan sisi kanan kotak) -->
+          <text
+            x="0"
+            y="0"
+            textLength="436"
+            lengthAdjust="spacingAndGlyphs"
+            font-family="'Alfa Slab One', Georgia, serif"
+            font-size="88"
+            fill="url(#folioTextGrad)"
+            transform="translate(400, 712) matrix(0.95, -0.313, 0.04, 1, 0, 0)"
+          >TOFOLIO</text>
+        </svg>
+
+        <!-- Kapsul Kaca Buram: 2026 (Group 10) -->
+        <div class="glass-pill pill-year">2026</div>
+
+        <!-- Kapsul Kaca Buram: Salwa Ratu Ilayya U (Group 11) -->
+        <div class="glass-pill pill-name">Salwa Ratu Ilayya U</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCRIPT KECIL: Auto-scale kanvas agar tetap proporsional di layar < 1181px ===== -->
+  <script>
+    function scaleHeroStage() {
+      const wrapper = document.querySelector('.hero-stage-wrapper');
+      const stage = document.querySelector('.hero-stage');
+      if (!wrapper || !stage) return;
+
+      const baseWidth = 1181.25;
+      const baseHeight = 840;
+      const scale = Math.min(1, window.innerWidth / baseWidth);
+
+      stage.style.transform = `scale(${scale})`;
+      wrapper.style.height = `${baseHeight * scale}px`;
+    }
+
+    window.addEventListener('resize', scaleHeroStage);
+    scaleHeroStage();
+  </script>
+</body>
+</html>

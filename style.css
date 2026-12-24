@@ -1,0 +1,523 @@
+/* =========================================================
+   GLOBAL VARIABLES & RESET (dipakai ulang di section berikut)
+   ========================================================= */
+:root {
+  --canvas-w: 1181.25px;
+  --canvas-h: 840px;
+
+  --bg-white: #FFFFFF;
+  --teal-bg: #91D6D6;
+
+  --text-rose: #9C5555;
+  --text-ink: #271616;
+  --text-tab: #313131;
+  --text-tab-num: #761515;
+
+  --folder-1: #F26839;
+  --folder-2: #FDB9C8;
+  --folder-3: #761515;
+  --folder-4: #A4D6A4;
+
+  --font-display: 'Poppins', sans-serif;
+  --font-ui: 'Inter', sans-serif;
+  /* Jika nanti punya file lokal Figma Hand, tambahkan @font-face di sini */
+  --font-hand: 'Figma Hand', 'Kalam', cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-white);
+  overflow-x: hidden;
+  font-family: var(--font-display);
+}
+
+/* =========================================================
+   SECTION 1: SLIDE ATAS (HERO)
+   ========================================================= */
+.hero-section {
+  position: relative;
+  width: 100%;
+  background: var(--bg-white);
+  overflow: hidden;
+}
+
+/* Pita tosca (Rectangle 16) + gradasi putih bawah (Rectangle 23) full-bleed */
+.hero-teal-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 65.136%;   /* 547.14 / 840 */
+  height: 24.864%; /* berakhir tepat di 756 / 840 */
+  background: var(--teal-bg);
+  z-index: 0;
+}
+
+.hero-fade-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 90%;       /* 756 / 840 */
+  height: 9.167%; /* 77 / 840 */
+  background: linear-gradient(180deg, #91D6D6 0%, #FFFFFF 100%);
+  z-index: 0;
+}
+
+.hero-stage-wrapper {
+  position: relative;
+  width: 100%;
+  height: var(--canvas-h);
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+.hero-stage {
+  position: relative;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  flex-shrink: 0;
+  transform-origin: top center;
+}
+
+/* =========================================================
+   GELEMBUNG KACA (Rectangle 18 - 22)
+   ========================================================= */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bubble-cyan {
+  width: 74.62px;
+  height: 74.62px;
+  left: 41.99px;
+  top: 262.03px;
+  background: linear-gradient(170.55deg, #E6FFFF -2.61%, #91D6D6 26.38%, #F7FFFE 94.64%);
+  border: 1px solid rgba(145, 214, 214, 0.55);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.85), inset 0 -6px 12px rgba(145, 214, 214, 0.25);
+}
+
+.bubble-blue {
+  width: 154.78px;
+  height: 154.78px;
+  left: 158.07px;
+  top: 136px;
+  background: linear-gradient(170.55deg, #E6EBFF -2.61%, #919ED6 26.38%, #F7F8FF 94.64%);
+  border: 1px solid rgba(145, 158, 214, 0.55);
+  box-shadow: inset 0 3px 10px rgba(255, 255, 255, 0.78), inset 0 -10px 20px rgba(145, 158, 214, 0.2);
+}
+
+.bubble-pink {
+  width: 96.18px;
+  height: 96.18px;
+  left: 773.31px;
+  top: 251.53px;
+  background: linear-gradient(170.55deg, #FFFFFF -2.61%, #F2C7D8 26.38%, #F7F8FF 94.64%);
+  border: 1px solid rgba(242, 199, 216, 0.7);
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.9), inset 0 -6px 14px rgba(242, 199, 216, 0.25);
+}
+
+.bubble-yellow {
+  width: 38.14px;
+  height: 38.14px;
+  left: 896.02px;
+  top: 327.26px;
+  background: linear-gradient(170.55deg, #FFFBDA -2.61%, #FFE5A4 26.38%, #F7F8FF 94.64%);
+  border: 1px solid rgba(255, 229, 164, 0.75);
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.9);
+}
+
+.bubble-green {
+  width: 197.89px;
+  height: 197.89px;
+  left: 960.7px;
+  top: 313.99px;
+  background: linear-gradient(170.55deg, #FFFFFF -2.61%, #D7EDBE 26.38%, #F7F8FF 94.64%);
+  border: 1.5px solid rgba(203, 232, 170, 0.75);
+  box-shadow: inset 0 4px 14px rgba(255, 255, 255, 0.92), inset 0 -10px 22px rgba(190, 220, 155, 0.22);
+}
+
+/* =========================================================
+   KOTAK KUNING (Back & Front)
+   ========================================================= */
+.box-back,
+.box-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.box-back {
+  z-index: 1;
+}
+
+.box-front {
+  z-index: 10;
+  filter:
+    drop-shadow(-9.4px -2.21px 2.21px rgba(0, 0, 0, 0.11))
+    drop-shadow(7.19px -2.76px 0.66px rgba(0, 0, 0, 0.10));
+}
+
+/* =========================================================
+   FOLDERS (SR - 01 s.d. SR - 04)
+   ========================================================= */
+.folders-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.folder {
+  position: absolute;
+  display: block;
+  text-decoration: none;
+  transform-origin: top left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder-shape {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(-2px 2px 5px rgba(0, 0, 0, 0.08));
+}
+
+.tab-pill {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 90px;
+  height: 23px;
+  border-radius: 11px;
+  background: #FFF6D2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--text-tab);
+}
+
+.tab-pill em {
+  font-style: normal;
+  color: var(--text-tab-num);
+  margin-left: 3px;
+}
+
+/* --- Efek hover opsional (folder terangkat sedikit saat disorot kursor) --- */
+.folder-4:hover { transform: translateY(-10px) rotate(7.36deg); }
+.folder-3:hover { transform: translateY(-10px) rotate(2.91deg); }
+.folder-2:hover { transform: translateY(-10px) rotate(2.91deg); }
+.folder-1:hover { transform: translateY(-10px) rotate(-5.01deg); }
+
+/* --- FOLDER 4: Digital Project --- */
+.folder-4 {
+  width: 194px;
+  height: 274px;
+  left: 636px;
+  top: 316px;
+  transform: rotate(7.36deg);
+  z-index: 2;
+}
+
+.f4-note-wrap {
+  position: absolute;
+  left: 20px;
+  top: 66px;
+  width: 156px;
+  height: 126px;
+  transform: rotate(-13.3deg);
+}
+
+.f4-notepad {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.f4-clip {
+  position: absolute;
+  right: 18px;
+  top: -15px;
+  width: 34px;
+  height: 44px;
+  transform: rotate(12deg);
+}
+
+.f4-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 6px 8px 18px;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.15;
+  color: var(--text-ink);
+  transform: rotate(6.5deg);
+}
+
+.star-outline {
+  position: absolute;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.star-outline.orange { color: #F26839; }
+.star-outline.maroon { color: #761515; }
+
+.f4-star-1 { left: 13px; top: 32px; font-size: 20px; }
+.f4-star-2 { right: 12px; bottom: 21px; font-size: 20px; }
+
+/* --- FOLDER 3: Personal Project --- */
+.folder-3 {
+  width: 213px;
+  height: 300px;
+  left: 458px;
+  top: 272px;
+  transform: rotate(2.91deg);
+  z-index: 3;
+}
+
+.f3-ticket-wrap {
+  position: absolute;
+  left: 26px;
+  top: 72px;
+  width: 176px;
+  height: 76px;
+}
+
+.f3-ticket-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.f3-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4px 16px 2px 26px;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--text-ink);
+}
+
+.f3-row-2 {
+  margin-left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-icon {
+  font-style: normal;
+  color: #7F1C1C;
+  font-size: 17px;
+  display: inline-block;
+  transform: rotate(12deg);
+}
+
+/* --- FOLDER 2: Graphic Design --- */
+.folder-2 {
+  width: 213px;
+  height: 300px;
+  left: 306px;
+  top: 288px;
+  transform: rotate(2.91deg);
+  z-index: 4;
+}
+
+.f2-card {
+  position: absolute;
+  left: 20px;
+  top: 62px;
+  width: 174px;
+  height: 105px;
+  background: #FFF8E3;
+  border-radius: 24px;
+  padding: 5px;
+  transform: rotate(2.1deg);
+}
+
+.f2-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 2.2px dashed #D89BA8;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 10px;
+}
+
+.f2-text {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--text-ink);
+  text-align: center;
+  transform: rotate(-4.2deg);
+}
+
+.f2-accent-star {
+  position: absolute;
+  right: 17px;
+  bottom: 2px;
+  font-family: var(--font-hand);
+  font-size: 26px;
+  font-weight: 700;
+  color: #B64913;
+  line-height: 1;
+}
+
+.f2-accent-arc {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 24px;
+  height: 22px;
+}
+
+/* --- FOLDER 1: About me --- */
+.folder-1 {
+  width: 204px;
+  height: 270px;
+  left: 172px;
+  top: 377px;
+  transform: rotate(-5.01deg);
+  z-index: 5;
+}
+
+.f1-label {
+  position: absolute;
+  left: 22px;
+  top: 86px;
+  width: 162px;
+  height: 51px;
+  background: #FFF8E3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(0.7deg);
+}
+
+.f1-text {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  color: #761515;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.8px;
+}
+
+.tape {
+  position: absolute;
+  width: 40px;
+  height: 12.5px;
+  background: #108645;
+  opacity: 0.58;
+}
+
+.tape-tr { top: -6px; right: -4px; }
+.tape-bl { bottom: -6px; left: -6px; }
+
+.f1-star-1 {
+  left: -13px;
+  top: -16px;
+  font-size: 36px;
+  transform: rotate(28deg);
+}
+
+.f1-star-2 {
+  right: 2px;
+  bottom: 8px;
+  font-size: 16px;
+  transform: rotate(28deg);
+}
+
+/* =========================================================
+   KAPSUL KACA BURAM / GLASSMORPHISM (Group 10 & Group 11)
+   ========================================================= */
+.glass-pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 34.1px;
+  line-height: 1;
+  color: var(--text-rose);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    0 4px 16px rgba(156, 85, 85, 0.06);
+  backdrop-filter: blur(8.5px);
+  -webkit-backdrop-filter: blur(8.5px);
+  z-index: 15;
+}
+
+.pill-year {
+  width: 219.45px;
+  height: 56.38px;
+  left: 41.99px;
+  top: 365.4px;
+  border-radius: 106.42px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em; /* penyeimbang spasi trailing letter-spacing */
+  background: linear-gradient(
+    170.55deg,
+    rgba(255, 255, 255, 0.76) -2.61%,
+    rgba(239, 239, 239, 0.36) 26.38%,
+    rgba(247, 248, 255, 0.68) 94.64%
+  );
+}
+
+.pill-name {
+  width: 395.79px;
+  height: 66.89px;
+  left: 623.51px;
+  top: 624.65px;
+  border-radius: 173.93px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  background: linear-gradient(
+    170.55deg,
+    rgba(255, 255, 255, 0.66) -2.61%,
+    rgba(246, 246, 246, 0.34) 26.38%,
+    rgba(247, 248, 255, 0.62) 94.64%
+  );
+}
