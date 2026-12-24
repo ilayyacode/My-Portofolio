@@ -342,8 +342,7 @@
 
       const scale = Math.min(
         1.08, // sedikit lebih leluasa kalau dibuka di monitor besar
-        window.innerWidth / baseWidth,
-        availableHeight / visibleHeight
+        window.innerWidth / baseWidth
       );
 
       stage.style.transform = `scale(${scale})`;
