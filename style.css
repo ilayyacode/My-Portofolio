@@ -762,3 +762,554 @@ body.dark-mode .hero-fade-band { background: linear-gradient(180deg, #2D6266 0%,
 .f3-row-2 {
   margin-left: 8px;
 }
+/* =========================================================
+   SECTION 2: SLIDE PROFIL (#about-me)
+   ========================================================= */
+.profil-section {
+  position: relative;
+  width: 100%;
+  background: var(--bg-white);
+  overflow-x: clip;    /* cegah scrollbar horizontal */
+  overflow-y: visible; /* biar tali lanyard bisa menyambung naik ke gradasi hero */
+  scroll-margin-top: 64px;
+  z-index: 2;
+}
+
+.profil-stage-wrapper {
+  position: relative;
+  width: 100%;
+  height: 810px;
+  display: flex;
+  justify-content: center;
+}
+
+.profil-stage {
+  position: relative;
+  width: var(--canvas-w);
+  height: 810px;
+  flex-shrink: 0;
+  transform-origin: top center;
+}
+
+/* --- Gelembung Latar Section Profil --- */
+.p-bubble {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 0;
+}
+
+.p-bubble-green {
+  width: 184.82px;
+  height: 184.82px;
+  left: -90px;
+  top: 252.16px;
+  background: linear-gradient(170.55deg, #FFFFFF -2.61%, #D7EDBE 26.38%, #F7F8FF 94.64%);
+  opacity: 0.38;
+  border: 1px solid rgba(190, 224, 154, 0.7);
+}
+
+.p-bubble-pink {
+  width: 53.17px;
+  height: 53.17px;
+  left: 881.29px;
+  top: 101.83px;
+  background: linear-gradient(170.55deg, #FFFFFF -2.61%, #F2C7D8 26.38%, #F7F8FF 94.64%);
+  opacity: 0.47;
+  border: 1px solid rgba(242, 199, 216, 0.7);
+}
+
+.p-bubble-cyan {
+  width: 136.29px;
+  height: 136.29px;
+  left: 995.39px;
+  top: 118.87px;
+  background: linear-gradient(170.55deg, #E6FFFF -2.61%, #91D6D6 26.38%, #F7FFFE 94.64%);
+  opacity: 0.18;
+  border: 1px solid rgba(145, 214, 214, 0.55);
+}
+
+.p-bubble-yellow {
+  width: 91.38px;
+  height: 91.38px;
+  left: 789.92px;
+  top: 429.66px;
+  background: linear-gradient(170.55deg, #FFFBDA -2.61%, #FFE5A4 26.38%, #F7F8FF 94.64%);
+  opacity: 0.22;
+  border: 1px solid rgba(255, 229, 164, 0.7);
+}
+
+/* --- Judul & Bio Kiri --- */
+.profil-eyebrow {
+  position: absolute;
+  left: 75.31px;
+  top: 86px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21.77px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  color: #096D92;
+  z-index: 2;
+}
+
+.profil-eyebrow-dot {
+  width: 22.72px;
+  height: 22.72px;
+  border-radius: 50%;
+  background: linear-gradient(170.55deg, #E6EBFF -2.61%, #919ED6 26.38%, #F7F8FF 94.64%);
+  flex-shrink: 0;
+}
+
+.profil-name {
+  position: absolute;
+  left: 75.31px;
+  top: 133.53px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 54.4px;
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  color: #096D92;
+  z-index: 2;
+}
+
+.profil-bio {
+  position: absolute;
+  left: 76.85px;
+  top: 263.11px;
+  width: 393.9px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15.56px;
+  line-height: 22px;
+  letter-spacing: -0.03em;
+  text-align: justify;
+  color: #212121;
+  z-index: 2;
+}
+
+.profil-bio strong {
+  font-weight: 800;
+}
+
+/* --- Pill Bidang Keahlian (Group 14) --- */
+.profil-tags {
+  position: absolute;
+  left: 75.31px;
+  top: 368.43px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.domain-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 35.6px;
+  padding: 0 15px;
+  border-radius: 24px;
+  border: 2.8px solid #096D92;
+  background: rgba(255, 255, 255, 0.72);
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15.2px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #000000;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.domain-pill:hover { transform: translateY(-2px); }
+.pill-teal   { border-color: #096D92; }
+.pill-orange { border-color: #F98C49; }
+.pill-rose   { border-color: #CA93A9; }
+.pill-green  { border-color: #3D9D68; }
+
+/* --- Lanyard & ID Card Holder --- */
+.lanyard-wrap {
+  position: absolute;
+  left: 531px;
+  top: -44px;
+  width: 184px;
+  height: 496px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: lanyardSway 6s ease-in-out infinite;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@keyframes lanyardSway {
+  0%, 100% { transform: rotate(-1.35deg); }
+  50%      { transform: rotate(-0.35deg); }
+}
+
+.lanyard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lanyard-straps {
+  width: 120px;
+  height: 146px;
+  display: block;
+}
+
+.lanyard-clasp {
+  width: 68px;
+  height: 92px;
+  margin-top: -14px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.14));
+}
+
+.id-card-holder {
+  position: relative;
+  width: 182px;
+  height: 274px;
+  margin-top: -10px;
+  padding: 20px 10px 10px;
+  border-radius: 10px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 238, 241, 0.9) 55%, rgba(215, 220, 224, 0.92) 100%);
+  border: 1px solid rgba(190, 196, 201, 0.72);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.08),
+    0 12px 24px rgba(0, 0, 0, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.id-card-slot-hole {
+  position: absolute;
+  top: 7px;
+  width: 46px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(155, 162, 168, 0.35);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.id-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #F8F9FA 0%, #ECEFF1 100%);
+  border: 1px solid rgba(185, 190, 195, 0.45);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Kartu Kaca Bergradasi (Status, Prestasi, Skill) --- */
+.profil-card {
+  position: absolute;
+  border-radius: 15px;
+  overflow: hidden;
+  z-index: 2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profil-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(9, 109, 146, 0.09);
+}
+
+.profil-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.51;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Status Aktif (Group 15) */
+.card-status {
+  left: 744.76px;
+  top: 184.72px;
+  width: 346.41px;
+  height: 151.26px;
+  background: #BEE9FA;
+  border: 0.75px solid #096D92;
+}
+
+.card-status .profil-card-content {
+  padding: 11px 16px 12px;
+  gap: 8px;
+}
+
+.glow-blue-bl {
+  width: 238px; height: 110px; left: -64px; top: 72px;
+  background: #096D92; filter: blur(48px);
+}
+.glow-blue-tr {
+  width: 146px; height: 68px; left: 254px; top: -24px;
+  background: #096D92; filter: blur(32px);
+}
+
+/* Prestasi (Group 16) */
+.card-prestasi {
+  left: 744.76px;
+  top: 345.1px;
+  width: 346.41px;
+  height: 129.76px;
+  background: #D7EDBE;
+  border: 0.75px solid #3C973C;
+}
+
+.card-prestasi .profil-card-content {
+  padding: 9px 16px 10px;
+  gap: 7px;
+}
+
+.glow-green-bl {
+  width: 238px; height: 94px; left: -64px; top: 61px;
+  background: #3C973C; filter: blur(48px);
+}
+.glow-green-tr {
+  width: 146px; height: 58px; left: 254px; top: -21px;
+  background: #3C973C; filter: blur(32px);
+}
+
+/* Badge Judul Dalam Kartu */
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 16px;
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.8px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: #FFFAE7;
+}
+
+.badge-blue   { background: #096D92; }
+.badge-orange { background: #F98259; }
+
+.card-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: 'Nunito Sans', sans-serif;
+  color: #096D92;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.card-entry strong { font-weight: 800; font-size: 14.8px; }
+.card-entry span   { font-weight: 500; font-size: 13.4px; }
+
+.card-entry.compact strong { font-size: 13.4px; }
+.card-entry.compact span   { font-size: 12.6px; }
+
+/* SKILL (Group 18) */
+.card-skill {
+  left: 76.95px;
+  top: 501.36px;
+  width: 1014.05px;
+  height: 265.64px;
+  background: #FFE2C9;
+  border: 0.75px solid #F26839;
+}
+
+.card-skill .profil-card-content {
+  padding: 18px 28px 18px 18px;
+  justify-content: space-between;
+}
+
+.glow-orange-bl {
+  width: 695px; height: 192px; left: -188px; top: 126px;
+  background: #F26839; filter: blur(52px);
+}
+.glow-orange-tr {
+  width: 428px; height: 118px; left: 744px; top: -42px;
+  background: #F26839; filter: blur(34px);
+}
+
+.skill-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.skill-label {
+  width: 84px;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 15.2px;
+  letter-spacing: 0.01em;
+  color: #525252;
+}
+
+.software-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.sw-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.sw-icon {
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0px 3.3px 3.3px rgba(0, 0, 0, 0.22));
+  transition: transform 0.22s ease;
+}
+
+.sw-icon:hover {
+  transform: translateY(-5px) scale(1.04);
+}
+
+.sw-icon svg,
+.sw-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.sw-tile-dark {
+  background: #1E1E1E;
+  border-radius: 18px;
+  padding: 2px;
+}
+
+.sw-tile-white {
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.sw-name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 14.2px;
+  line-height: 1.15;
+  color: #525252;
+}
+
+/* Softskill Pills */
+.skill-row-soft {
+  padding-top: 2px;
+}
+
+.softskill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.soft-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 35.6px;
+  padding: 0 22px;
+  border-radius: 24px;
+  border: 2.8px solid #633232;
+  background: transparent;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+  color: #633232;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.soft-pill:hover {
+  background: #633232;
+  color: #FFFAE7;
+}
+
+/* --- Mode Gelap untuk Section 2 --- */
+body.dark-mode .profil-section { background: #141B1D; }
+body.dark-mode .profil-eyebrow,
+body.dark-mode .profil-name { color: #91D6D6; }
+body.dark-mode .profil-bio { color: #DCE6E8; }
+body.dark-mode .domain-pill { background: rgba(255, 255, 255, 0.06); color: #F0F5F6; }
+body.dark-mode .card-status { background: #193844; border-color: #4EA3C0; }
+body.dark-mode .card-prestasi { background: #1E3A25; border-color: #63B363; }
+body.dark-mode .card-entry { color: #E4F2F6; }
+body.dark-mode .card-skill { background: #3D281D; border-color: #E07D55; }
+body.dark-mode .skill-label,
+body.dark-mode .sw-name { color: #F0DFD5; }
+body.dark-mode .soft-pill { border-color: #F0B69C; color: #F5DDD0; }
+body.dark-mode .soft-pill:hover { background: #F0B69C; color: #2D1A12; }
+
+/* --- Responsif Mobile (<= 768px) agar teks tetap besar & enak dibaca --- */
+@media (max-width: 768px) {
+  .profil-stage-wrapper { height: auto !important; padding: 36px 18px 48px; }
+  .profil-stage {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform: none !important;
+  }
+  .p-bubble, .lanyard-wrap { display: none; }
+  .profil-eyebrow,
+  .profil-name,
+  .profil-bio,
+  .profil-tags,
+  .profil-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+  }
+  .profil-name { font-size: 34px; }
+  .profil-bio { font-size: 14.5px; text-align: left; }
+  .skill-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .software-grid { width: 100%; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
+  .sw-icon { width: 58px; height: 58px; }
+  .sw-name { font-size: 12px; }
+  .card-skill .profil-card-content { gap: 16px; padding: 16px; }
+}
