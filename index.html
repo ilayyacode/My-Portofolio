@@ -597,10 +597,18 @@
       const tealBand = document.querySelector('.hero-teal-band');
       const fadeBand = document.querySelector('.hero-fade-band');
       if (heroWrap && heroStage) {
-        const cropTop = 112;
-        const visibleBottom = 772;
+        const cropTop = 116;
+        const visibleBottom = 768;
         const visibleHeight = visibleBottom - cropTop;
-        const scale = Math.min(1.08, window.innerWidth / baseWidth);
+        const navEl = document.querySelector('.site-navbar');
+        const navHeight = navEl ? navEl.offsetHeight : 64;
+        const availableHeight = Math.max(320, window.innerHeight - navHeight);
+
+        const scale = Math.min(
+          1,
+          window.innerWidth / baseWidth,
+          availableHeight / visibleHeight
+        );
 
         heroStage.style.transform = `scale(${scale})`;
         heroStage.style.marginTop = `${-cropTop * scale}px`;
@@ -616,7 +624,7 @@
         }
       }
 
-      // Profil (nonaktifkan scale di layar HP <= 768px agar pakai layout stack mobile)
+      // Profil (tetap normal max 1x supaya tidak ikut nge-zoom & teks tetap tajam)
       const profilWrap = document.querySelector('.profil-stage-wrapper');
       const profilStage = document.querySelector('.profil-stage');
       if (profilWrap && profilStage) {
@@ -624,12 +632,11 @@
           profilStage.style.transform = '';
           profilWrap.style.height = 'auto';
         } else {
-          const pScale = Math.min(1.08, window.innerWidth / baseWidth);
+          const pScale = Math.min(1, window.innerWidth / baseWidth);
           profilStage.style.transform = `scale(${pScale})`;
           profilWrap.style.height = `${810 * pScale}px`;
         }
       }
-    }
 
     window.addEventListener('resize', scaleStages);
     scaleStages();
