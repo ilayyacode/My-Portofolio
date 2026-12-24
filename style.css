@@ -2750,7 +2750,6 @@ body.dark-mode .kontak-lets {
 .kontak-collab {
   position: relative;
   display: inline-block;
-  isolation: isolate;
   margin-top: -16px;
   margin-left: 4px;
   padding: 0 8px 4px;
@@ -2758,27 +2757,30 @@ body.dark-mode .kontak-lets {
   font-weight: 700;
   font-size: 66px;
   line-height: 1.16;
-  background: linear-gradient(99.22deg, #FEE47B 40.4%, #FFC53F 85.54%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  white-space: nowrap;
-}
-
-.kontak-collab::before {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  padding: 0 8px 4px;
-  font-family: inherit;
-  font-weight: inherit;
-  font-size: inherit;
-  line-height: inherit;
+  background: none;
   color: #096D92;
   -webkit-text-fill-color: #096D92;
   -webkit-text-stroke: 8px #096D92;
   paint-order: stroke fill;
-  z-index: -1;
+  white-space: nowrap;
+}
+
+.kontak-collab::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  padding: 0 8px 4px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  white-space: nowrap;
+  -webkit-text-stroke: 0;
+  background: linear-gradient(99.22deg, #FEE47B 40.4%, #FFC53F 85.54%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  pointer-events: none;
 }
 
 /* Tombol Pill "send me sign" */
@@ -2987,10 +2989,11 @@ body.dark-mode a.kontak-row:hover {
     font-size: 36px;
   }
 
-  .kontak-collab {
+.kontak-collab {
     font-size: 46px;
     margin-top: -10px;
     margin-left: 0;
+    -webkit-text-stroke: 6px #096D92;
   }
 
   .kontak-collab::before {
@@ -3012,3 +3015,35 @@ body.dark-mode a.kontak-row:hover {
     font-size: 14.5px;
   }
 }
+/* =========================================================
+   ANIMASI GELEMBUNG KARYA & KONTAK (Mengambang + Parallax)
+   ========================================================= */
+.kc-bubble {
+  will-change: transform, translate;
+  transition: translate 0.1s ease-out;
+  animation: kcFloatA 7s ease-in-out infinite;
+}
+
+@keyframes kcFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(8px, -18px, 0); }
+}
+
+@keyframes kcFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(-10px, 16px, 0); }
+}
+
+/* Durasi & jeda dibedakan biar geraknya organik */
+.kc-b-cyan     { animation-duration: 9s;   animation-delay: -1s; }
+.kc-b-pink-1   { animation-name: kcFloatB; animation-duration: 6.5s; animation-delay: -2s; }
+.kc-b-pink-2   { animation-duration: 7.5s; animation-delay: -3.5s; }
+.kc-b-purple-1 { animation-name: kcFloatB; animation-duration: 6s;   animation-delay: -0.5s; }
+.kc-b-purple-2 { animation-duration: 8s;   animation-delay: -4s; }
+.kc-b-purple-3 { animation-name: kcFloatB; animation-duration: 7s;   animation-delay: -2.5s; }
+.kc-b-purple-4 { animation-duration: 6.8s; animation-delay: -1.8s; }
+.kc-b-purple-5 { animation-name: kcFloatB; animation-duration: 7.8s; animation-delay: -3s; }
+.kc-b-yellow-1 { animation-name: kcFloatB; animation-duration: 9.5s; animation-delay: -1.2s; }
+.kc-b-yellow-2 { animation-duration: 10.5s; animation-delay: -4.5s; }
+.kc-b-green-1  { animation-duration: 8.5s; animation-delay: -2.2s; }
+.kc-b-green-2  { animation-name: kcFloatB; animation-duration: 8.8s; animation-delay: -0.8s; }
