@@ -323,7 +323,7 @@
   <!-- ===== SCRIPT KECIL: Auto-scale kanvas agar tetap proporsional di layar < 1181px ===== -->
   <script>
   (function () {
-    // 1. Rapikan jarak atas & pastikan hero muat penuh di bawah navbar
+    // 1. Rapikan jarak atas & potong sisa kosong bawah supaya ilustrasi jauh lebih besar
     function scaleHeroStage() {
       const wrapper = document.querySelector('.hero-stage-wrapper');
       const stage = document.querySelector('.hero-stage');
@@ -332,16 +332,16 @@
       if (!wrapper || !stage) return;
 
       const baseWidth = 1181.25;
-      const baseHeight = 840;
-      const cropTop = 105; // makin besar angka ini, makin mepet ke navbar
+      const cropTop = 112;       // jarak atas pas di bawah navbar (tetap aman untuk parallax gelembung biru)
+      const visibleBottom = 772; // pangkas sisa kosong bawah dari 840 -> 772 (ujung kotak ada di 744)
       const navEl = document.querySelector('.site-navbar');
       const navHeight = navEl ? navEl.offsetHeight : 64;
 
-      const visibleHeight = baseHeight - cropTop;
+      const visibleHeight = visibleBottom - cropTop;
       const availableHeight = Math.max(320, window.innerHeight - navHeight);
 
       const scale = Math.min(
-        1,
+        1.08, // sedikit lebih leluasa kalau dibuka di monitor besar
         window.innerWidth / baseWidth,
         availableHeight / visibleHeight
       );
@@ -352,20 +352,19 @@
 
       if (tealBand) {
         tealBand.style.top = `${(547.14 - cropTop) * scale}px`;
-        tealBand.style.height = `${208.86 * scale}px`;
+        tealBand.style.height = `${(744 - 547.14) * scale}px`;
       }
       if (fadeBand) {
-        fadeBand.style.top = `${(756 - cropTop) * scale}px`;
-        fadeBand.style.height = `${77 * scale}px`;
+        fadeBand.style.top = `${(744 - cropTop) * scale}px`;
+        fadeBand.style.height = `${(visibleBottom - 744) * scale}px`;
       }
     }
-
     window.addEventListener('resize', scaleHeroStage);
     scaleHeroStage();
 
     // 2. Global cursor parallax (gelembung belakang) + ayunan halus (2026 & nama)
     const movingItems = [
-      { el: document.querySelector('.bubble-blue'),   dx: -28, dy: -20, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-blue'),   dx: -28, dy: -12, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
       { el: document.querySelector('.bubble-cyan'),   dx:  22, dy: -16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
       { el: document.querySelector('.bubble-pink'),   dx: -24, dy:  18, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
       { el: document.querySelector('.bubble-yellow'), dx:  32, dy: -24, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
