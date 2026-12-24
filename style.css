@@ -1313,3 +1313,57 @@ body.dark-mode .soft-pill:hover { background: #F0B69C; color: #2D1A12; }
   .sw-name { font-size: 12px; }
   .card-skill .profil-card-content { gap: 16px; padding: 16px; }
 }
+/* =========================================================
+   PERBAIKAN JARAK & HOVER PILL KEAHLIAN (Data Analyst, dll.)
+   ========================================================= */
+
+/* Turunkan posisi pill di desktop agar tidak mepet teks bio
+   dan sejajar dengan bagian bawah kartu Prestasi */
+@media (min-width: 769px) {
+  .profil-tags {
+    top: 395px;
+  }
+}
+
+/* Transisi warna & gerak halus mirip pill Softskill */
+.domain-pill {
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.domain-pill:hover {
+  transform: translateY(-2px);
+}
+
+/* Warna berubah & menggelap sesuai warna pinggiran masing-masing */
+.pill-teal:hover,
+body.dark-mode .pill-teal:hover {
+  background-color: #096D92;
+  border-color: #096D92;
+  color: #FFFAE7;
+}
+
+.pill-orange:hover,
+body.dark-mode .pill-orange:hover {
+  background-color: #E86A2C;
+  border-color: #E86A2C;
+  color: #FFFAE7;
+}
+
+.pill-rose:hover,
+body.dark-mode .pill-rose:hover {
+  background-color: #A96582;
+  border-color: #A96582;
+  color: #FFFAE7;
+}
+
+.pill-green:hover,
+body.dark-mode .pill-green:hover {
+  background-color: #2F8255;
+  border-color: #2F8255;
+  color: #FFFAE7;
+}
