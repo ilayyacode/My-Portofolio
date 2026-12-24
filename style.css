@@ -521,3 +521,33 @@ body {
     rgba(247, 248, 255, 0.62) 94.64%
   );
 }
+/* =========================================================
+   ANIMASI GELEMBUNG & KAPSUL KACA
+   ========================================================= */
+.bubble {
+  will-change: transform;
+}
+
+.pill-year,
+.pill-name {
+  will-change: transform;
+}
+
+@keyframes pillSwayRight {
+  from { transform: translateX(-8px); }
+  to   { transform: translateX(8px); }
+}
+
+@keyframes pillSwayLeft {
+  from { transform: translateX(10px); }
+  to   { transform: translateX(-10px); }
+}
+
+/* Gerak berlawanan arah & beda durasi supaya terasa natural */
+.pill-year {
+  animation: pillSwayRight 4.5s ease-in-out infinite alternate;
+}
+
+.pill-name {
+  animation: pillSwayLeft 5.5s ease-in-out infinite alternate;
+}
