@@ -586,13 +586,13 @@
   <!-- ===== SECTION 3: PENGALAMAN (#pengalaman) ===== -->
 <section class="exp-section" id="pengalaman">
   <div class="exp-stage-wrapper">
-    <div class="exp-stage">
+    <div class="exp-stage" id="expStage">
 
       <!-- Garis pembatas atas & bawah -->
       <div class="exp-divider exp-divider-top" aria-hidden="true"></div>
       <div class="exp-divider exp-divider-bottom" aria-hidden="true"></div>
 
-      <!-- Gelembung kaca (mengikuti CSS Figma Desktop - 4) -->
+      <!-- Gelembung kaca parallax -->
       <span class="e-bubble e-bubble-cyan" aria-hidden="true"></span>
       <span class="e-bubble e-bubble-blue" aria-hidden="true"></span>
       <span class="e-bubble e-bubble-pink" aria-hidden="true"></span>
@@ -608,67 +608,84 @@
         <h2 data-id="Pengalaman" data-en="Experience">Pengalaman</h2>
       </div>
 
-      <!-- Area Slider Pengalaman -->
-      <div class="exp-slider" id="expSlider" tabindex="0" aria-roledescription="carousel" aria-label="Pengalaman">
+      <!-- Kartu Slider Pengalaman (layout kartu ala Claude + monitor iMac kamu) -->
+      <div class="exp-card" id="expSlider" tabindex="0" aria-roledescription="carousel" aria-label="Pengalaman">
+        <div class="exp-card-grid">
 
-        <!-- Kiri: Mockup Monitor iMac -->
-        <div class="exp-monitor-wrap">
-          <div class="exp-monitor-bezel">
-            <div class="exp-monitor-screen">
-              <span class="exp-screen-blob exp-blob-pink" aria-hidden="true"></span>
-              <span class="exp-screen-blob exp-blob-periwinkle" aria-hidden="true"></span>
-              <span class="exp-screen-blob exp-blob-green" aria-hidden="true"></span>
-              <p class="exp-monitor-title" id="expMonitorText">Best Mentor</p>
+          <!-- Kiri: Mockup Monitor iMac (dipertahankan dari desainmu) -->
+          <div class="exp-monitor-wrap">
+            <div class="exp-monitor-bezel">
+              <div class="exp-monitor-screen">
+                <span class="exp-screen-blob exp-blob-pink" aria-hidden="true"></span>
+                <span class="exp-screen-blob exp-blob-periwinkle" aria-hidden="true"></span>
+                <span class="exp-screen-blob exp-blob-green" aria-hidden="true"></span>
+                <p class="exp-monitor-title" id="expMonitorText">Seputar PKM FISIP 2026</p>
+              </div>
+            </div>
+            <div class="exp-monitor-chin">
+              <span class="exp-monitor-emblem" aria-hidden="true"></span>
+            </div>
+            <div class="exp-monitor-neck" aria-hidden="true"></div>
+            <div class="exp-monitor-foot" aria-hidden="true"></div>
+          </div>
+
+          <!-- Tengah: Pill metadata + Judul + Konteks + Yang Saya Kerjakan + Box Hasil -->
+          <div class="exp-center-col">
+            <div class="exp-pills">
+              <span class="exp-pill" id="expPeriodPill"></span>
+              <span class="exp-pill" id="expLevelPill"></span>
+              <span class="exp-pill" id="expRolePill"></span>
+            </div>
+
+            <h3 class="exp-role-title" id="expRoleTitle"></h3>
+
+            <div class="exp-block">
+              <span class="exp-block-label" id="expLbContext">KONTEKS</span>
+              <p class="exp-block-text" id="expContext"></p>
+            </div>
+
+            <div class="exp-block">
+              <span class="exp-block-label" id="expLbWork">YANG SAYA KERJAKAN</span>
+              <p class="exp-block-text" id="expWork"></p>
+            </div>
+
+            <div class="exp-result-box">
+              <p><strong id="expLbResult">Hasil:</strong> <span id="expResult"></span></p>
             </div>
           </div>
-          <div class="exp-monitor-chin">
-            <span class="exp-monitor-emblem" aria-hidden="true"></span>
+
+          <!-- Kanan: Klaster 3 Frame Foto Dokumentasi -->
+          <div class="exp-photos-cluster">
+            <div class="exp-photo-frame exp-photo-1" data-placeholder="Foto 1">
+              <img id="expPhoto1" src="" alt="Dokumentasi 1" />
+            </div>
+            <div class="exp-photo-frame exp-photo-2" data-placeholder="Foto 2">
+              <img id="expPhoto2" src="" alt="Dokumentasi 2" />
+            </div>
+            <div class="exp-photo-frame exp-photo-3" data-placeholder="Foto 3">
+              <img id="expPhoto3" src="" alt="Dokumentasi 3" />
+            </div>
           </div>
-          <div class="exp-monitor-neck" aria-hidden="true"></div>
-          <div class="exp-monitor-foot" aria-hidden="true"></div>
+
         </div>
 
-        <!-- Tengah: Detail Pengalaman (bullet list sesuai Figma) -->
-        <div class="exp-text-col" id="expTextCol">
-          <h3 class="exp-role-title" id="expRoleTitle">Mentor Mahasiswa Baru</h3>
-          <ul class="exp-details-list">
-            <li><strong id="expLbPeriod">Periode:</strong> <span id="expPeriod"></span></li>
-            <li><strong id="expLbLevel">Tingkat:</strong> <span id="expLevel"></span></li>
-            <li><strong id="expLbRole">Peran:</strong> <span id="expRole"></span></li>
-            <li><strong id="expLbContext">Konteks:</strong> <span id="expContext"></span></li>
-            <li><strong id="expLbWork">Pekerjaan:</strong> <span id="expWork"></span></li>
-            <li><strong id="expLbResult">Hasil:</strong> <span id="expResult"></span></li>
-          </ul>
-        </div>
-
-        <!-- Kanan: 3 Frame Foto Dokumentasi (isi link foto di JS bawah) -->
-        <div class="exp-photos-wrap" id="expPhotosWrap">
-          <div class="exp-photo-frame exp-photo-1" data-placeholder="Foto 1">
-            <img id="expPhoto1" src="" alt="Dokumentasi 1" />
-          </div>
-          <div class="exp-photo-frame exp-photo-2" data-placeholder="Foto 2">
-            <img id="expPhoto2" src="" alt="Dokumentasi 2" />
-          </div>
-          <div class="exp-photo-frame exp-photo-3" data-placeholder="Foto 3">
-            <img id="expPhoto3" src="" alt="Dokumentasi 3" />
-          </div>
-        </div>
-
-        <!-- Navigasi Slider: Panah Segitiga + Titik Indikator -->
+        <!-- Navigasi bawah di dalam kartu: tombol ←, 4 kapsul indikator, tombol →, dan 1 / 4 -->
         <div class="exp-nav">
-          <button type="button" class="exp-arrow exp-arrow-prev" id="expPrev" aria-label="Pengalaman sebelumnya">
-            <svg viewBox="0 0 64 68" aria-hidden="true">
-              <path d="M5.5 38.2c-3.2-1.9-3.2-6.5 0-8.4L54.2 1.2c3.3-1.9 7.4.5 7.4 4.2v57.2c0 3.7-4.1 6.1-7.4 4.2L5.5 38.2z" />
+          <button type="button" class="exp-arrow" id="expPrev" aria-label="Pengalaman sebelumnya">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
 
           <div class="exp-dots" id="expDots" role="tablist" aria-label="Pilih pengalaman"></div>
 
-          <button type="button" class="exp-arrow exp-arrow-next" id="expNext" aria-label="Pengalaman berikutnya">
-            <svg viewBox="0 0 64 68" aria-hidden="true">
-              <path d="M58.5 38.2c3.2-1.9 3.2-6.5 0-8.4L9.8 1.2C6.5-.7 2.4 1.7 2.4 5.4v57.2c0 3.7 4.1 6.1 7.4 4.2l48.7-28.6z" />
+          <button type="button" class="exp-arrow" id="expNext" aria-label="Pengalaman berikutnya">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
+
+          <span class="exp-counter" id="expCounter">1 / 4</span>
         </div>
 
         <span class="exp-sr-only" id="expLive" aria-live="polite"></span>
@@ -678,7 +695,6 @@
       <div class="exp-others">
         <h3 class="exp-others-title" data-id="Dan lainnya:" data-en="And more:">Dan lainnya:</h3>
         <div class="exp-logos-row">
-          <!-- Upload file PNG ke folder assets/ dengan nama di bawah (bila belum di-upload, muncul lingkaran rapi otomatis) -->
           <div class="exp-logo-item" title="BEM FISIP UPN">
             <img src="assets/logo-exp-1.png" alt="Logo BEM FISIP UPN" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
             <span class="exp-logo-fallback">BEM<br>FISIP</span>
@@ -766,7 +782,7 @@
         }
       }
 
-      // Pengalaman
+      // Pengalaman (tinggi menyesuaikan isi kartu otomatis)
       const expWrap = document.querySelector('.exp-stage-wrapper');
       const expStage = document.querySelector('.exp-stage');
 
@@ -777,35 +793,36 @@
         } else {
           const eScale = Math.min(1, window.innerWidth / baseWidth);
           expStage.style.transform = `scale(${eScale})`;
-          expWrap.style.height = `${840 * eScale}px`;
+          expWrap.style.height = `${expStage.offsetHeight * eScale}px`;
         }
       }
     }
 
     window.addEventListener('resize', scaleStages);
+    window.addEventListener('load', scaleStages);
     scaleStages();
 
     // 2. Global cursor parallax (gelembung Hero + Profil + Pengalaman)
     const movingItems = [
-      { el: document.querySelector('.bubble-blue'),        dx: -28, dy: -12, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.bubble-cyan'),        dx:  22, dy: -16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.bubble-pink'),        dx: -24, dy:  18, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.bubble-yellow'),      dx:  32, dy: -24, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.bubble-green'),       dx:  20, dy:  24, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.pill-year'),          dx: -14, dy:  -8, swayAmp: 8,  swayPeriod: 9000,  swayPhase: 0 },
-      { el: document.querySelector('.pill-name'),          dx:  16, dy:   9, swayAmp: 10, swayPeriod: 11000, swayPhase: Math.PI },
-      { el: document.querySelector('.p-bubble-green'),     dx:  18, dy: -14, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.p-bubble-pink'),      dx: -20, dy:  16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.p-bubble-cyan'),      dx: -14, dy: -16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.p-bubble-yellow'),    dx:  16, dy:  14, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.e-bubble-cyan'),      dx: -16, dy:  12, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.e-bubble-blue'),      dx:  14, dy: -10, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.e-bubble-pink'),      dx:  12, dy:  14, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.e-bubble-yellow-mid'),dx: -14, dy: -12, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.e-bubble-green'),     dx:  20, dy:  16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.e-bubble-purple-l'),  dx: -12, dy:  10, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.e-bubble-purple-r'),  dx:  14, dy: -10, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
-      { el: document.querySelector('.e-bubble-yellow-bot'),dx: -10, dy: -14, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-blue'),         dx: -28, dy: -12, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-cyan'),         dx:  22, dy: -16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-pink'),         dx: -24, dy:  18, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-yellow'),       dx:  32, dy: -24, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-green'),        dx:  20, dy:  24, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.pill-year'),           dx: -14, dy:  -8, swayAmp: 8,  swayPeriod: 9000,  swayPhase: 0 },
+      { el: document.querySelector('.pill-name'),           dx:  16, dy:   9, swayAmp: 10, swayPeriod: 11000, swayPhase: Math.PI },
+      { el: document.querySelector('.p-bubble-green'),      dx:  18, dy: -14, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.p-bubble-pink'),       dx: -20, dy:  16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.p-bubble-cyan'),       dx: -14, dy: -16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.p-bubble-yellow'),     dx:  16, dy:  14, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.e-bubble-cyan'),       dx: -16, dy:  12, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.e-bubble-blue'),       dx:  14, dy: -10, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.e-bubble-pink'),       dx:  12, dy:  14, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.e-bubble-yellow-mid'), dx: -14, dy: -12, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.e-bubble-green'),      dx:  20, dy:  16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.e-bubble-purple-l'),   dx: -12, dy:  10, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.e-bubble-purple-r'),   dx:  14, dy: -10, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.e-bubble-yellow-bot'), dx: -10, dy: -14, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
     ]
       .filter((item) => item.el)
       .map((item) => ({ ...item, x: 0, y: 0 }));
@@ -844,32 +861,10 @@
 
     requestAnimationFrame(animate);
 
-    // 3. Data & Logika Slider Pengalaman (Section 3)
-    // Untuk mengisi foto dokumentasi, tinggal isi path gambar di array `photos` masing-masing slide,
-    // contoh: photos: ["assets/mentor-1.jpg", "assets/mentor-2.jpg", "assets/mentor-3.jpg"]
+    // 3. Data & Logika Slider Pengalaman (urutan 1–4 sesuai permintaan)
+    // Untuk mengisi foto dokumentasi, tinggal masukkan path gambar ke array `photos`
+    // contoh: photos: ["assets/pkm-1.jpg", "assets/pkm-2.jpg", "assets/pkm-3.jpg"]
     const EXPERIENCES = [
-      {
-        monitor: "Best Mentor",
-        id: {
-          title: "Mentor Mahasiswa Baru",
-          period: "Juli – Oktober 2026",
-          level: "Jurusan",
-          role: "Student Mentor",
-          context: "Mahasiswa baru perlu pendampingan untuk beradaptasi dengan lingkungan kampus selama masa orientasi.",
-          work: "Mendampingi 15 mahasiswa baru selama 3–4 bulan, memantau kehadiran dan tugas lewat Google Sheets, serta menjadi penghubung dengan panitia.",
-          result: "Meraih penghargaan Best Mentor."
-        },
-        en: {
-          title: "Freshman Student Mentor",
-          period: "July – October 2026",
-          level: "Department",
-          role: "Student Mentor",
-          context: "Incoming freshmen needed guidance to adapt to campus life during the orientation period.",
-          work: "Mentored 15 freshmen for 3–4 months, tracked attendance and assignments via Google Sheets, and acted as the liaison with the organizing committee.",
-          result: "Awarded Best Mentor."
-        },
-        photos: ["", "", ""]
-      },
       {
         monitor: "Seputar PKM FISIP 2026",
         id: {
@@ -915,6 +910,28 @@
         photos: ["", "", ""]
       },
       {
+        monitor: "Best Mentor",
+        id: {
+          title: "Mentor Mahasiswa Baru",
+          period: "Juli – Oktober 2026",
+          level: "Jurusan",
+          role: "Student Mentor",
+          context: "Mahasiswa baru perlu pendampingan untuk beradaptasi dengan lingkungan kampus selama masa orientasi.",
+          work: "Mendampingi 15 mahasiswa baru selama 3–4 bulan, memantau kehadiran dan tugas lewat Google Sheets, serta menjadi penghubung dengan panitia.",
+          result: "Meraih penghargaan Best Mentor."
+        },
+        en: {
+          title: "Freshman Student Mentor",
+          period: "July – October 2026",
+          level: "Department",
+          role: "Student Mentor",
+          context: "Incoming freshmen needed guidance to adapt to campus life during the orientation period.",
+          work: "Mentored 15 freshmen for 3–4 months, tracked attendance and assignments via Google Sheets, and acted as the liaison with the organizing committee.",
+          result: "Awarded Best Mentor."
+        },
+        photos: ["", "", ""]
+      },
+      {
         monitor: "SPARTA FISIP 2026",
         id: {
           title: "Kepala Divisi Media Kreatif SPARTA",
@@ -939,8 +956,8 @@
     ];
 
     const EXP_LABELS = {
-      id: { period: "Periode:", level: "Tingkat:", role: "Peran:", context: "Konteks:", work: "Pekerjaan:", result: "Hasil:" },
-      en: { period: "Period:", level: "Level:", role: "Role:", context: "Context:", work: "Key Work:", result: "Outcome:" }
+      id: { context: "KONTEKS", work: "YANG SAYA KERJAKAN", result: "Hasil:" },
+      en: { context: "CONTEXT", work: "WHAT I DID", result: "Result:" }
     };
 
     let currentLang = 'id';
@@ -951,13 +968,17 @@
     const expPrevBtn = document.getElementById('expPrev');
     const expNextBtn = document.getElementById('expNext');
     const expMonitorText = document.getElementById('expMonitorText');
+    const expPeriodPill = document.getElementById('expPeriodPill');
+    const expLevelPill = document.getElementById('expLevelPill');
+    const expRolePill = document.getElementById('expRolePill');
     const expRoleTitle = document.getElementById('expRoleTitle');
-    const expPeriod = document.getElementById('expPeriod');
-    const expLevel = document.getElementById('expLevel');
-    const expRole = document.getElementById('expRole');
+    const expLbContext = document.getElementById('expLbContext');
     const expContext = document.getElementById('expContext');
+    const expLbWork = document.getElementById('expLbWork');
     const expWork = document.getElementById('expWork');
+    const expLbResult = document.getElementById('expLbResult');
     const expResult = document.getElementById('expResult');
+    const expCounter = document.getElementById('expCounter');
     const expLive = document.getElementById('expLive');
     const expPhotoEls = [
       document.getElementById('expPhoto1'),
@@ -986,22 +1007,23 @@
 
       if (expMonitorText) {
         expMonitorText.textContent = item.monitor;
-        expMonitorText.classList.toggle('is-compact', item.monitor.length > 20);
+        expMonitorText.classList.remove('is-compact', 'is-long');
+        if (item.monitor.length > 23) {
+          expMonitorText.classList.add('is-long');
+        } else if (item.monitor.length > 14) {
+          expMonitorText.classList.add('is-compact');
+        }
       }
 
+      if (expPeriodPill) expPeriodPill.textContent = text.period;
+      if (expLevelPill) expLevelPill.textContent = text.level;
+      if (expRolePill) expRolePill.textContent = text.role;
       if (expRoleTitle) expRoleTitle.textContent = text.title;
-      document.getElementById('expLbPeriod').textContent = lbl.period;
-      document.getElementById('expLbLevel').textContent = lbl.level;
-      document.getElementById('expLbRole').textContent = lbl.role;
-      document.getElementById('expLbContext').textContent = lbl.context;
-      document.getElementById('expLbWork').textContent = lbl.work;
-      document.getElementById('expLbResult').textContent = lbl.result;
-
-      if (expPeriod) expPeriod.textContent = text.period;
-      if (expLevel) expLevel.textContent = text.level;
-      if (expRole) expRole.textContent = text.role;
+      if (expLbContext) expLbContext.textContent = lbl.context;
       if (expContext) expContext.textContent = text.context;
+      if (expLbWork) expLbWork.textContent = lbl.work;
       if (expWork) expWork.textContent = text.work;
+      if (expLbResult) expLbResult.textContent = lbl.result;
       if (expResult) expResult.textContent = text.result;
 
       expPhotoEls.forEach((imgEl, pIdx) => {
@@ -1024,9 +1046,15 @@
         });
       }
 
+      if (expCounter) {
+        expCounter.textContent = `${idx + 1} / ${EXPERIENCES.length}`;
+      }
+
       if (expLive) {
         expLive.textContent = `${idx + 1} / ${EXPERIENCES.length}: ${text.title}`;
       }
+
+      scaleStages();
     }
 
     function renderExpSlide(targetIdx, withAnim) {
@@ -1056,13 +1084,11 @@
         expNextBtn.addEventListener('click', () => renderExpSlide(expIndex + 1, true));
       }
 
-      // Keyboard panah kiri/kanan saat fokus di area slider
       expSlider.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') renderExpSlide(expIndex - 1, true);
         if (e.key === 'ArrowRight') renderExpSlide(expIndex + 1, true);
       });
 
-      // Swipe layar sentuh (mobile)
       let touchStartX = 0;
       expSlider.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].clientX;
