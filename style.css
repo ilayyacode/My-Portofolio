@@ -1566,13 +1566,14 @@ body.dark-mode .exp-card {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr) 280px;
   gap: 36px;
-  align-items: center;
+  min-height: 400px;
+  align-items: start;
 }
 
 /* Kiri: Mockup Monitor iMac */
-.exp-monitor-wrap {
-  width: 100%;
-  filter: drop-shadow(0 12px 22px rgba(9, 109, 146, 0.09));
+.exp-monitor-wrap,
+.exp-photos-cluster {
+  align-self: center;
 }
 
 .exp-monitor-bezel {
@@ -1695,9 +1696,9 @@ body.dark-mode .exp-card {
   display: flex;
   flex-direction: column;
   gap: 13px;
+  padding-top: 24px;
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
-
 .exp-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1910,29 +1911,39 @@ body.dark-mode .exp-photo-frame.is-empty::after {
   padding-top: 4px;
 }
 
+/* Navigasi bawah: Panah Segitiga Simetris */
 .exp-arrow {
   width: 48px;
-  height: 52px;
+  height: 48px;
   padding: 0;
   border: none;
   border-radius: 0;
   background: transparent;
+  color: #D9D9D9;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .exp-arrow svg {
   width: 100%;
   height: 100%;
-  fill: #D9D9D9;
-  transition: fill 0.22s ease;
+  display: block;
+  transform: none;
+}
+
+.exp-arrow polygon {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 8;
+  stroke-linejoin: round;
 }
 
 .exp-arrow:hover {
-  transform: scale(1.1);
+  color: #BB4D4D;
+  transform: scale(1.08);
 }
 
 .exp-arrow:hover svg {
@@ -1949,12 +1960,12 @@ body.dark-mode .exp-photo-frame.is-empty::after {
   outline-offset: 4px;
 }
 
-body.dark-mode .exp-arrow svg {
-  fill: #475569;
+body.dark-mode .exp-arrow {
+  color: #475569;
 }
 
-body.dark-mode .exp-arrow:hover svg {
-  fill: #D96C6C;
+body.dark-mode .exp-arrow:hover {
+  color: #D96C6C;
 }
 
 .exp-dots {
@@ -2118,6 +2129,7 @@ body.dark-mode .exp-logo-fallback {
   .exp-card-grid {
     grid-template-columns: 1fr;
     gap: 22px;
+    min-height: 0;
     justify-items: center;
   }
 
@@ -2127,7 +2139,11 @@ body.dark-mode .exp-logo-fallback {
   .exp-monitor-title.is-compact { font-size: 25px; }
   .exp-monitor-title.is-long { font-size: 21.5px; }
 
-  .exp-center-col { width: 100%; }
+ .exp-center-col {
+    width: 100%;
+    padding-top: 0;
+    min-height: 360px;
+  }
   .exp-role-title { font-size: 19px; }
   .exp-block-text, .exp-result-box p { font-size: 14.5px; }
 
@@ -2177,5 +2193,27 @@ body.dark-mode .exp-logo-fallback {
   .exp-logo-item {
     width: 76px;
     height: 76px;
+  }
+}
+/* Kunci tinggi stage otomatis & beri ruang bawah agar logo aman */
+.exp-stage {
+  height: auto;
+  padding-bottom: 80px;
+}
+
+/* Matikan sisa aturan `top` lama & kunci garis di bawah logo */
+.exp-divider-bottom {
+  top: auto;
+  bottom: 26px;
+}
+
+@media (max-width: 768px) {
+  .exp-stage {
+    padding-bottom: 60px;
+  }
+
+  .exp-divider-bottom {
+    top: auto;
+    bottom: 20px;
   }
 }
