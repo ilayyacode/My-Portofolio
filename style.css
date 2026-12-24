@@ -551,3 +551,205 @@ body {
 .pill-name {
   animation: pillSwayLeft 5.5s ease-in-out infinite alternate;
 }
+/* =========================================================
+   NAVBAR MINIMALIS
+   ========================================================= */
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(156, 85, 85, 0.12);
+}
+
+.nav-inner {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #085156;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: #B4485E;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: #5C5252;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #085156;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(8, 81, 86, 0.16);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.lang-btn {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #085156;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn.active {
+  background: #085156;
+  color: #FFFFFF;
+}
+
+.theme-toggle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(8, 81, 86, 0.18);
+  background: transparent;
+  color: #085156;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(8, 81, 86, 0.08);
+}
+
+.nav-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #085156;
+}
+
+/* Matikan @keyframes CSS lama supaya menyatu dengan parallax JS */
+.bubble,
+.pill-year,
+.pill-name {
+  animation: none !important;
+  will-change: transform;
+}
+
+/* Mode gelap dasar ketika ikon kontras diklik */
+body.dark-mode {
+  background: #141B1D;
+}
+
+body.dark-mode .site-navbar {
+  background: rgba(20, 27, 29, 0.9);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .nav-name { color: #F2A3B2; }
+body.dark-mode .nav-links a { color: #DCE6E8; }
+body.dark-mode .nav-links a:hover { color: #91D6D6; }
+body.dark-mode .lang-switch { border-color: rgba(255, 255, 255, 0.18); background: transparent; }
+body.dark-mode .lang-btn { color: #DCE6E8; }
+body.dark-mode .lang-btn.active { background: #91D6D6; color: #0F2729; }
+body.dark-mode .theme-toggle { border-color: rgba(255, 255, 255, 0.22); color: #91D6D6; }
+body.dark-mode .nav-menu-toggle span { background: #DCE6E8; }
+
+body.dark-mode .hero-section { background: #141B1D; }
+body.dark-mode .hero-teal-band { background: #2D6266; }
+body.dark-mode .hero-fade-band { background: linear-gradient(180deg, #2D6266 0%, #141B1D 100%); }
+
+/* Responsif mobile */
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 18px; }
+  .nav-menu-toggle { display: flex; }
+
+  .nav-links {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px 20px 14px;
+    border-bottom: 1px solid rgba(156, 85, 85, 0.14);
+    display: none;
+  }
+
+  .nav-links.open { display: flex; }
+  .nav-links a { width: 100%; padding: 10px 0; }
+  body.dark-mode .nav-links { background: #1A2326; }
+}
