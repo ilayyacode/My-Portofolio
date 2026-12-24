@@ -16,6 +16,42 @@
 </head>
 <body>
 
+<!-- ===== NAVBAR MINIMALIS ===== -->
+<header class="site-navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand">
+      <span class="nav-logo">SU</span>
+      <span class="nav-name">Salwa Umkabu</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#home" data-id="Beranda" data-en="Home">Beranda</a>
+      <a href="#about-me" data-id="Profil" data-en="Profile">Profil</a>
+      <a href="#pengalaman" data-id="Pengalaman" data-en="Experience">Pengalaman</a>
+      <a href="#graphic-design" data-id="Karya" data-en="Works">Karya</a>
+      <a href="#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+        <button type="button" class="lang-btn active" data-lang="id">ID</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode tampilan">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 3a9 9 0 0 1 0 18V3z" fill="currentColor" />
+        </svg>
+      </button>
+
+      <button type="button" class="nav-menu-toggle" id="navMenuToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
   <!-- ===== SECTION 1: SLIDE ATAS (HERO) ===== -->
   <section class="hero-section" id="home">
     <!-- Background full-bleed agar tidak terpotong di layar lebar (1440px / 1920px) -->
@@ -286,92 +322,127 @@
 
   <!-- ===== SCRIPT KECIL: Auto-scale kanvas agar tetap proporsional di layar < 1181px ===== -->
   <script>
+  (function () {
+    // 1. Rapikan jarak atas & pastikan hero muat penuh di bawah navbar
     function scaleHeroStage() {
       const wrapper = document.querySelector('.hero-stage-wrapper');
       const stage = document.querySelector('.hero-stage');
+      const tealBand = document.querySelector('.hero-teal-band');
+      const fadeBand = document.querySelector('.hero-fade-band');
       if (!wrapper || !stage) return;
 
       const baseWidth = 1181.25;
       const baseHeight = 840;
-      const scale = Math.min(1, window.innerWidth / baseWidth);
+      const cropTop = 105; // makin besar angka ini, makin mepet ke navbar
+      const navEl = document.querySelector('.site-navbar');
+      const navHeight = navEl ? navEl.offsetHeight : 64;
+
+      const visibleHeight = baseHeight - cropTop;
+      const availableHeight = Math.max(320, window.innerHeight - navHeight);
+
+      const scale = Math.min(
+        1,
+        window.innerWidth / baseWidth,
+        availableHeight / visibleHeight
+      );
 
       stage.style.transform = `scale(${scale})`;
-      wrapper.style.height = `${baseHeight * scale}px`;
+      stage.style.marginTop = `${-cropTop * scale}px`;
+      wrapper.style.height = `${visibleHeight * scale}px`;
+
+      if (tealBand) {
+        tealBand.style.top = `${(547.14 - cropTop) * scale}px`;
+        tealBand.style.height = `${208.86 * scale}px`;
+      }
+      if (fadeBand) {
+        fadeBand.style.top = `${(756 - cropTop) * scale}px`;
+        fadeBand.style.height = `${77 * scale}px`;
+      }
     }
 
     window.addEventListener('resize', scaleHeroStage);
     scaleHeroStage();
-  </script>
-<script>
-  (function () {
-    const heroSection = document.querySelector('.hero-section');
-    const stage = document.querySelector('.hero-stage');
-    const bubbles = [...document.querySelectorAll('.bubble')];
-    if (!heroSection || !stage || !bubbles.length) return;
 
-    const states = bubbles.map((el) => ({ el, x: 0, y: 0, tx: 0, ty: 0 }));
-    let rafId = null;
+    // 2. Global cursor parallax (gelembung belakang) + ayunan halus (2026 & nama)
+    const movingItems = [
+      { el: document.querySelector('.bubble-blue'),   dx: -28, dy: -20, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-cyan'),   dx:  22, dy: -16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-pink'),   dx: -24, dy:  18, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-yellow'), dx:  32, dy: -24, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.bubble-green'),  dx:  20, dy:  24, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
+      { el: document.querySelector('.pill-year'),     dx: -14, dy:  -8, swayAmp: 8,  swayPeriod: 9000,  swayPhase: 0 },
+      { el: document.querySelector('.pill-name'),     dx:  16, dy:   9, swayAmp: 10, swayPeriod: 11000, swayPhase: Math.PI },
+    ]
+      .filter((item) => item.el)
+      .map((item) => ({ ...item, x: 0, y: 0 }));
 
-    function animate() {
-      let moving = false;
+    let targetX = 0;
+    let targetY = 0;
 
-      states.forEach((b) => {
-        b.x += (b.tx - b.x) * 0.08;
-        b.y += (b.ty - b.y) * 0.08;
-
-        if (Math.abs(b.tx - b.x) > 0.05 || Math.abs(b.ty - b.y) > 0.05) {
-          moving = true;
-        } else {
-          b.x = b.tx;
-          b.y = b.ty;
-        }
-
-        b.el.style.transform = `translate3d(${b.x.toFixed(2)}px, ${b.y.toFixed(2)}px, 0)`;
-      });
-
-      rafId = moving ? requestAnimationFrame(animate) : null;
-    }
-
-    function kick() {
-      if (rafId === null) rafId = requestAnimationFrame(animate);
-    }
-
-    heroSection.addEventListener('mousemove', (e) => {
-      const stageRect = stage.getBoundingClientRect();
-      const scale = stageRect.width / stage.offsetWidth || 1;
-      const mouseX = (e.clientX - stageRect.left) / scale;
-      const mouseY = (e.clientY - stageRect.top) / scale;
-
-      states.forEach((b) => {
-        const radius = b.el.offsetWidth / 2;
-        const baseX = b.el.offsetLeft + radius;
-        const baseY = b.el.offsetTop + radius;
-        const dx = baseX - mouseX;
-        const dy = baseY - mouseY;
-        const dist = Math.hypot(dx, dy);
-        const triggerRadius = radius + 65;
-
-        if (dist < triggerRadius && dist > 0.01) {
-          const force = 1 - dist / triggerRadius;
-          const maxPush = Math.max(24, 50 - radius * 0.14);
-          b.tx = (dx / dist) * force * maxPush;
-          b.ty = (dy / dist) * force * maxPush;
-        } else {
-          b.tx = 0;
-          b.ty = 0;
-        }
-      });
-
-      kick();
+    window.addEventListener('mousemove', (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
     });
 
-    heroSection.addEventListener('mouseleave', () => {
-      states.forEach((b) => {
-        b.tx = 0;
-        b.ty = 0;
-      });
-      kick();
+    document.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
     });
+
+    function animate(now) {
+      movingItems.forEach((item) => {
+        const tx = targetX * item.dx;
+        const ty = targetY * item.dy;
+
+        item.x += (tx - item.x) * 0.06;
+        item.y += (ty - item.y) * 0.06;
+
+        let swayX = 0;
+        if (item.swayAmp > 0) {
+          swayX = Math.sin((now / item.swayPeriod) * Math.PI * 2 + item.swayPhase) * item.swayAmp;
+        }
+
+        item.el.style.transform = `translate3d(${(item.x + swayX).toFixed(2)}px, ${item.y.toFixed(2)}px, 0)`;
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+
+    // 3. Tombol ganti bahasa ID / EN (saat ini untuk teks menu navbar)
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const navTextLinks = document.querySelectorAll('.nav-links a[data-id]');
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        langButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        navTextLinks.forEach((link) => {
+          link.textContent = lang === 'en' ? link.dataset.en : link.dataset.id;
+        });
+      });
+    });
+
+    // 4. Tombol mode terang / gelap
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+      });
+    }
+
+    // 5. Menu hamburger untuk layar HP
+    const menuToggle = document.getElementById('navMenuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
+      });
+    }
   })();
 </script>
 </body>
