@@ -302,5 +302,77 @@
     window.addEventListener('resize', scaleHeroStage);
     scaleHeroStage();
   </script>
+<script>
+  (function () {
+    const heroSection = document.querySelector('.hero-section');
+    const stage = document.querySelector('.hero-stage');
+    const bubbles = [...document.querySelectorAll('.bubble')];
+    if (!heroSection || !stage || !bubbles.length) return;
+
+    const states = bubbles.map((el) => ({ el, x: 0, y: 0, tx: 0, ty: 0 }));
+    let rafId = null;
+
+    function animate() {
+      let moving = false;
+
+      states.forEach((b) => {
+        b.x += (b.tx - b.x) * 0.08;
+        b.y += (b.ty - b.y) * 0.08;
+
+        if (Math.abs(b.tx - b.x) > 0.05 || Math.abs(b.ty - b.y) > 0.05) {
+          moving = true;
+        } else {
+          b.x = b.tx;
+          b.y = b.ty;
+        }
+
+        b.el.style.transform = `translate3d(${b.x.toFixed(2)}px, ${b.y.toFixed(2)}px, 0)`;
+      });
+
+      rafId = moving ? requestAnimationFrame(animate) : null;
+    }
+
+    function kick() {
+      if (rafId === null) rafId = requestAnimationFrame(animate);
+    }
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const stageRect = stage.getBoundingClientRect();
+      const scale = stageRect.width / stage.offsetWidth || 1;
+      const mouseX = (e.clientX - stageRect.left) / scale;
+      const mouseY = (e.clientY - stageRect.top) / scale;
+
+      states.forEach((b) => {
+        const radius = b.el.offsetWidth / 2;
+        const baseX = b.el.offsetLeft + radius;
+        const baseY = b.el.offsetTop + radius;
+        const dx = baseX - mouseX;
+        const dy = baseY - mouseY;
+        const dist = Math.hypot(dx, dy);
+        const triggerRadius = radius + 65;
+
+        if (dist < triggerRadius && dist > 0.01) {
+          const force = 1 - dist / triggerRadius;
+          const maxPush = Math.max(24, 50 - radius * 0.14);
+          b.tx = (dx / dist) * force * maxPush;
+          b.ty = (dy / dist) * force * maxPush;
+        } else {
+          b.tx = 0;
+          b.ty = 0;
+        }
+      });
+
+      kick();
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      states.forEach((b) => {
+        b.tx = 0;
+        b.ty = 0;
+      });
+      kick();
+    });
+  })();
+</script>
 </body>
 </html>
