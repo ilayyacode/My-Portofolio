@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@800&family=Kalam:wght@700&family=Poppins:ital,wght@1,300;1,800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@800&family=Kalam:wght@700&family=Nunito+Sans:wght@400;500;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300;1,800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
@@ -319,50 +319,324 @@
       </div>
     </div>
   </section>
+  <!-- ===== SECTION 2: SLIDE PROFIL (#about-me) ===== -->
+  <section class="profil-section" id="about-me">
+    <div class="profil-stage-wrapper">
+      <div class="profil-stage">
+
+        <!-- Gelembung Background (ikut gerak mouse parallax) -->
+        <div class="p-bubble p-bubble-green" aria-hidden="true"></div>
+        <div class="p-bubble p-bubble-pink" aria-hidden="true"></div>
+        <div class="p-bubble p-bubble-cyan" aria-hidden="true"></div>
+        <div class="p-bubble p-bubble-yellow" aria-hidden="true"></div>
+
+        <!-- Judul Kecil: Profil Diri -->
+        <div class="profil-eyebrow">
+          <span class="profil-eyebrow-dot" aria-hidden="true"></span>
+          <span data-id="Profil Diri" data-en="About Me">Profil Diri</span>
+        </div>
+
+        <!-- Nama Besar -->
+        <h2 class="profil-name">SALWA RATU<br />ILAYYA UMKABU</h2>
+
+        <!-- Deskripsi Singkat -->
+        <p
+          class="profil-bio"
+          data-id-html="Mahasiswa semester 5 Ilmu Informasi UPN &ldquo;Veteran&rdquo; Jakarta dengan <strong>pengalaman mengelola data, mengoordinasikan proyek dan acara, serta membuat konten visual dan video.</strong> Adapun keahlian yang dikuasai berkaitan dengan bidang :"
+          data-en-html="5th-semester Information Science student at UPN &ldquo;Veteran&rdquo; Jakarta with <strong>experience managing data, coordinating projects and events, and creating visual and video content.</strong> My core areas of expertise include :"
+        >
+          Mahasiswa semester 5 Ilmu Informasi UPN &ldquo;Veteran&rdquo; Jakarta dengan <strong>pengalaman mengelola data, mengoordinasikan proyek dan acara, serta membuat konten visual dan video.</strong> Adapun keahlian yang dikuasai berkaitan dengan bidang :
+        </p>
+
+        <!-- Tag Bidang Keahlian (Group 14) -->
+        <div class="profil-tags">
+          <div class="tag-row">
+            <span class="domain-pill pill-teal">Data Analyst</span>
+            <span class="domain-pill pill-orange">UI / UX</span>
+            <span class="domain-pill pill-rose" data-id="Desain Grafis" data-en="Graphic Design">Desain Grafis</span>
+          </div>
+          <div class="tag-row">
+            <span class="domain-pill pill-green" data-id="Manajemen Data" data-en="Data Management">Manajemen Data</span>
+            <span class="domain-pill pill-teal" data-id="Dokumentasi Visual" data-en="Visual Documentation">Dokumentasi Visual</span>
+          </div>
+        </div>
+
+        <!-- Lanyard & ID Card Transparan (Group 13) -->
+        <!-- Nanti bisa diganti dengan <img src="assets/lanyard-id.png" alt="ID Card" class="lanyard-img" /> -->
+        <div class="lanyard-wrap" aria-hidden="true">
+          <svg class="lanyard-straps" viewBox="0 0 120 148">
+            <defs>
+              <linearGradient id="p2-strapL" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#91D6D6" stop-opacity="0" />
+                <stop offset="28%" stop-color="#91D6D6" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#9FA3A6" />
+              </linearGradient>
+              <linearGradient id="p2-strapR" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#91D6D6" stop-opacity="0" />
+                <stop offset="28%" stop-color="#91D6D6" stop-opacity="0.98" />
+                <stop offset="100%" stop-color="#A6AAAD" />
+              </linearGradient>
+              <linearGradient id="p2-metal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9CA2A7" />
+                <stop offset="35%" stop-color="#F2F4F6" />
+                <stop offset="68%" stop-color="#B0B6BB" />
+                <stop offset="100%" stop-color="#7B8187" />
+              </linearGradient>
+            </defs>
+            <!-- Tali kiri & kanan membentuk V -->
+            <polygon points="10,0 44,0 60,132 41,132" fill="url(#p2-strapL)" />
+            <polygon points="75,0 112,0 82,132 52,132" fill="url(#p2-strapR)" />
+            <!-- Bayangan lipatan halus di pertemuan tali -->
+            <polygon points="52,132 60,132 76,65" fill="rgba(0,0,0,0.08)" />
+          </svg>
+
+          <!-- Klip metal swivel -->
+          <svg class="lanyard-clasp" viewBox="0 0 68 92">
+            <rect x="14" y="4" width="40" height="14" rx="7" fill="url(#p2-metal)" stroke="#8F969C" stroke-width="1" />
+            <path d="M 22,18 H 46 L 43,48 C 43,54 39,58 34,58 C 29,58 25,54 25,48 Z" fill="url(#p2-metal)" stroke="#868D93" stroke-width="1" />
+            <circle cx="34" cy="39" r="5" fill="#9AA0A6" opacity="0.65" />
+            <rect x="26" y="54" width="16" height="22" rx="4" fill="url(#p2-metal)" stroke="#858C92" stroke-width="1" />
+            <rect x="23" y="72" width="22" height="18" rx="3" fill="url(#p2-metal)" stroke="#8E959B" stroke-width="1" />
+            <rect x="28" y="78" width="12" height="7" rx="2" fill="#D5D9DC" opacity="0.7" />
+          </svg>
+
+          <!-- Wadah plastik ID card buram (kosong siap diisi foto nanti) -->
+          <div class="id-card-holder">
+            <div class="id-card-slot-hole"></div>
+            <div class="id-card-inner">
+              <!-- Kalau nanti mau pasang foto ID card, taruh <img> di dalam sini -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Kanan Atas: Status Aktif (Group 15) -->
+        <div class="profil-card card-status">
+          <div class="glow-blob glow-blue-bl" aria-hidden="true"></div>
+          <div class="glow-blob glow-blue-tr" aria-hidden="true"></div>
+          <div class="profil-card-content">
+            <span class="card-badge badge-blue" data-id="Status Aktif :" data-en="Active Status :">Status Aktif :</span>
+
+            <div class="card-entry">
+              <strong data-id="Mahasiswa UPN &ldquo;Veteran&rdquo; Jakarta" data-en="Student at UPN &ldquo;Veteran&rdquo; Jakarta">Mahasiswa UPN &ldquo;Veteran&rdquo; Jakarta</strong>
+              <span data-id="S1 - Sains Informasi | Semester 5 | IPK : 3.83/4.00" data-en="B.S. Information Science | Semester 5 | GPA : 3.83/4.00">S1 - Sains Informasi | Semester 5 | IPK : 3.83/4.00</span>
+            </div>
+
+            <div class="card-entry">
+              <strong>Staff BEM FISIP UPNVJ 2026 - 2027</strong>
+              <span data-id="Bidang Pengembangan Potensi Mahasiswa" data-en="Student Potential Development Dept.">Bidang Pengembangan Potensi Mahasiswa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Kanan Bawah: Prestasi (Group 16) -->
+        <div class="profil-card card-prestasi">
+          <div class="glow-blob glow-green-bl" aria-hidden="true"></div>
+          <div class="glow-blob glow-green-tr" aria-hidden="true"></div>
+          <div class="profil-card-content">
+            <span class="card-badge badge-blue" data-id="Prestasi :" data-en="Achievements :">Prestasi :</span>
+
+            <div class="card-entry compact">
+              <strong>Best Staff BEM FISIP UPNVJ 2026 - 2027</strong>
+              <span data-id="Bidang Pengembangan Potensi Mahasiswa" data-en="Student Potential Development Dept.">Bidang Pengembangan Potensi Mahasiswa</span>
+            </div>
+
+            <div class="card-entry compact">
+              <strong>Best Mentor Signal 2.0</strong>
+              <span data-id="Mentor Kelompok OSPEK Jurusan 2025" data-en="Department Orientation Group Mentor 2025">Mentor Kelompok OSPEK Jurusan 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Bawah Lebar: SKILL (Group 18) -->
+        <div class="profil-card card-skill">
+          <div class="glow-blob glow-orange-bl" aria-hidden="true"></div>
+          <div class="glow-blob glow-orange-tr" aria-hidden="true"></div>
+          <div class="profil-card-content">
+            <span class="card-badge badge-orange" data-id="SKILL :" data-en="SKILLS :">SKILL :</span>
+
+            <!-- Baris Software -->
+            <div class="skill-row">
+              <span class="skill-label">Software:</span>
+              <div class="software-grid">
+
+                <!-- 1. Ms. Excel -->
+                <div class="sw-item">
+                  <div class="sw-icon">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <rect x="20" y="10" width="52" height="16" rx="3" fill="#21A366" />
+                      <rect x="20" y="25" width="26" height="16" fill="#188C52" />
+                      <rect x="46" y="25" width="26" height="16" fill="#33C481" />
+                      <rect x="20" y="40" width="26" height="16" fill="#107C41" />
+                      <rect x="46" y="40" width="26" height="16" fill="#21A366" />
+                      <rect x="20" y="55" width="52" height="15" rx="3" fill="#185C37" />
+                      <rect x="8" y="22" width="38" height="38" rx="5" fill="#107C41" />
+                      <text x="27" y="49" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="25" fill="#FFFFFF">X</text>
+                    </svg>
+                  </div>
+                  <span class="sw-name">Ms. excel</span>
+                </div>
+
+                <!-- 2. Ms. Word -->
+                <div class="sw-item">
+                  <div class="sw-icon">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <rect x="20" y="10" width="52" height="16" rx="3" fill="#41A5EE" />
+                      <rect x="20" y="25" width="52" height="16" fill="#2B7CD3" />
+                      <rect x="20" y="40" width="52" height="16" fill="#185ABD" />
+                      <rect x="20" y="55" width="52" height="15" rx="3" fill="#103F91" />
+                      <rect x="8" y="22" width="38" height="38" rx="5" fill="#185ABD" />
+                      <text x="27" y="49" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="23" fill="#FFFFFF">W</text>
+                    </svg>
+                  </div>
+                  <span class="sw-name">Ms. Word</span>
+                </div>
+
+                <!-- 3. Figma -->
+                <div class="sw-item">
+                  <div class="sw-icon sw-tile-dark">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <path d="M29 14h11v18H29a9 9 0 0 1 0-18Z" fill="#F24E1E" />
+                      <path d="M40 14h11a9 9 0 0 1 0 18H40V14Z" fill="#FF7262" />
+                      <path d="M29 32h11v18H29a9 9 0 0 1 0-18Z" fill="#A259FF" />
+                      <circle cx="49" cy="41" r="9" fill="#1ABCFE" />
+                      <path d="M29 50h11v9a9 9 0 1 1-11-9Z" fill="#0ACF83" />
+                    </svg>
+                  </div>
+                  <span class="sw-name">Figma</span>
+                </div>
+
+                <!-- 4. Canva -->
+                <div class="sw-item">
+                  <div class="sw-icon sw-tile-white">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="p2-canvaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#00C4CC" />
+                          <stop offset="55%" stop-color="#2994E5" />
+                          <stop offset="100%" stop-color="#7D2AE8" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="40" cy="40" r="29" fill="url(#p2-canvaGrad)" />
+                      <path d="M51 46c-3 7-8.5 11-15.5 11-8 0-12-6-10-16.5C27.5 30 35 23 43.5 23c5.5 0 9.5 3.5 9.5 8.5 0 3.2-2.2 5.2-4.7 5.2-2 0-3.4-1.3-3.1-3.2.2-1.4 1.3-2.5 1.3-3.8 0-1.4-1.4-2.5-3.4-2.5-4.7 0-9.2 5.5-10.7 13.5-1.2 6.5 1.1 10.7 5.6 10.7 4.2 0 7.7-2.6 10.3-7.4.5-.8 1.5-1 2.2-.5.8.5 1 1.6.5 2.5Z" fill="#FFFFFF" />
+                    </svg>
+                  </div>
+                  <span class="sw-name">Canva</span>
+                </div>
+
+                <!-- 5. CapCut -->
+                <div class="sw-item">
+                  <div class="sw-icon sw-tile-white">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <path d="M16 24h29l20 12-5 4-16-9.5H21.5v5L65 55.5l-5 4-15.5-9H16v-8.5l14-6.5L16 29V24Zm28.5 21.5L26 36.8v7.4l18.5 1.3ZM22 50h22l12.5 7H22v-7Z" fill="#0B0B0B" />
+                      <path d="M17 23h27l20 11.5v5.5l-47 26v-5.5l22-12.2-22-12.2V23Zm6 6.2v4L45 45.4 23 57.6v1.4l26.5-14.6L23 29.2Z" fill="#0B0B0B" opacity="0.001" />
+                      <!-- Garis ikonik CapCut yang bersih -->
+                      <rect x="0" y="0" width="80" height="80" rx="14" fill="#FFFFFF" />
+                      <path d="M15 24h33l17 9.8-5.5 3.3L46 29.5H21v4.2L65 56l-6.2 3.6L46 52.3H15v-5.6h21.8L15 34.4V24Zm5 22.8L31.5 40 20 33.4v13.4Z" fill="#0B0B0B" />
+                    </svg>
+                  </div>
+                  <span class="sw-name">Capcut</span>
+                </div>
+
+                <!-- 6. KNIME -->
+                <div class="sw-item">
+                  <div class="sw-icon sw-tile-white">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <polygon points="40,12 16,50 64,50" fill="#FFD800" />
+                      <polygon points="34,26 52,32 56,39 30,33" fill="#FFFFFF" />
+                      <polygon points="26,38 58,44 61,49 23,44" fill="#FFFFFF" />
+                      <polygon points="40,12 16,50 28,50 40,29" fill="#FFCE00" />
+                      <text x="40" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="0.5" fill="#2B2B2B">KNIME</text>
+                    </svg>
+                  </div>
+                  <span class="sw-name">Knime</span>
+                </div>
+
+                <!-- 7. Data Studio Google -->
+                <div class="sw-item">
+                  <div class="sw-icon sw-tile-white">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <circle cx="29" cy="49" r="14" fill="none" stroke="#4285F4" stroke-width="5.5" />
+                      <circle cx="52" cy="31" r="11" fill="none" stroke="#669DF6" stroke-width="5.5" />
+                      <line x1="39" y1="40" x2="43" y2="38" stroke="#1A73E8" stroke-width="5" stroke-linecap="round" />
+                      <circle cx="52" cy="31" r="3.5" fill="#1A73E8" />
+                    </svg>
+                  </div>
+                  <span class="sw-name">Data Studio<br />Google</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Baris Softskill -->
+            <div class="skill-row skill-row-soft">
+              <span class="skill-label">Softskill:</span>
+              <div class="softskill-list">
+                <span class="soft-pill">Leadership</span>
+                <span class="soft-pill">Adaptive</span>
+                <span class="soft-pill">Team Work</span>
+                <span class="soft-pill">Problem Solving</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <!-- ===== SCRIPT KECIL: Auto-scale kanvas agar tetap proporsional di layar < 1181px ===== -->
-  <script>
+ <script>
   (function () {
-    // 1. Rapikan jarak atas & potong sisa kosong bawah supaya ilustrasi jauh lebih besar
-    function scaleHeroStage() {
-      const wrapper = document.querySelector('.hero-stage-wrapper');
-      const stage = document.querySelector('.hero-stage');
+    // 1. Auto-scale Hero & Profil sesuai lebar layar (desktop/laptop)
+    function scaleStages() {
+      const baseWidth = 1181.25;
+
+      // Hero
+      const heroWrap = document.querySelector('.hero-stage-wrapper');
+      const heroStage = document.querySelector('.hero-stage');
       const tealBand = document.querySelector('.hero-teal-band');
       const fadeBand = document.querySelector('.hero-fade-band');
-      if (!wrapper || !stage) return;
+      if (heroWrap && heroStage) {
+        const cropTop = 112;
+        const visibleBottom = 772;
+        const visibleHeight = visibleBottom - cropTop;
+        const scale = Math.min(1.08, window.innerWidth / baseWidth);
 
-      const baseWidth = 1181.25;
-      const cropTop = 112;       // jarak atas pas di bawah navbar (tetap aman untuk parallax gelembung biru)
-      const visibleBottom = 772; // pangkas sisa kosong bawah dari 840 -> 772 (ujung kotak ada di 744)
-      const navEl = document.querySelector('.site-navbar');
-      const navHeight = navEl ? navEl.offsetHeight : 64;
+        heroStage.style.transform = `scale(${scale})`;
+        heroStage.style.marginTop = `${-cropTop * scale}px`;
+        heroWrap.style.height = `${visibleHeight * scale}px`;
 
-      const visibleHeight = visibleBottom - cropTop;
-      const availableHeight = Math.max(320, window.innerHeight - navHeight);
-
-      const scale = Math.min(
-        1.08, // sedikit lebih leluasa kalau dibuka di monitor besar
-        window.innerWidth / baseWidth
-      );
-
-      stage.style.transform = `scale(${scale})`;
-      stage.style.marginTop = `${-cropTop * scale}px`;
-      wrapper.style.height = `${visibleHeight * scale}px`;
-
-      if (tealBand) {
-        tealBand.style.top = `${(547.14 - cropTop) * scale}px`;
-        tealBand.style.height = `${(744 - 547.14) * scale}px`;
+        if (tealBand) {
+          tealBand.style.top = `${(547.14 - cropTop) * scale}px`;
+          tealBand.style.height = `${(744 - 547.14) * scale}px`;
+        }
+        if (fadeBand) {
+          fadeBand.style.top = `${(744 - cropTop) * scale}px`;
+          fadeBand.style.height = `${(visibleBottom - 744) * scale}px`;
+        }
       }
-      if (fadeBand) {
-        fadeBand.style.top = `${(744 - cropTop) * scale}px`;
-        fadeBand.style.height = `${(visibleBottom - 744) * scale}px`;
+
+      // Profil (nonaktifkan scale di layar HP <= 768px agar pakai layout stack mobile)
+      const profilWrap = document.querySelector('.profil-stage-wrapper');
+      const profilStage = document.querySelector('.profil-stage');
+      if (profilWrap && profilStage) {
+        if (window.innerWidth <= 768) {
+          profilStage.style.transform = '';
+          profilWrap.style.height = 'auto';
+        } else {
+          const pScale = Math.min(1.08, window.innerWidth / baseWidth);
+          profilStage.style.transform = `scale(${pScale})`;
+          profilWrap.style.height = `${810 * pScale}px`;
+        }
       }
     }
-    window.addEventListener('resize', scaleHeroStage);
-    scaleHeroStage();
 
-    // 2. Global cursor parallax (gelembung belakang) + ayunan halus (2026 & nama)
+    window.addEventListener('resize', scaleStages);
+    scaleStages();
+
+    // 2. Global cursor parallax (gelembung Hero + Profil) + ayunan kapsul Hero
     const movingItems = [
+      // Hero
       { el: document.querySelector('.bubble-blue'),   dx: -28, dy: -12, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
       { el: document.querySelector('.bubble-cyan'),   dx:  22, dy: -16, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
       { el: document.querySelector('.bubble-pink'),   dx: -24, dy:  18, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
@@ -370,6 +644,11 @@
       { el: document.querySelector('.bubble-green'),  dx:  20, dy:  24, swayAmp: 0,  swayPeriod: 0,     swayPhase: 0 },
       { el: document.querySelector('.pill-year'),     dx: -14, dy:  -8, swayAmp: 8,  swayPeriod: 9000,  swayPhase: 0 },
       { el: document.querySelector('.pill-name'),     dx:  16, dy:   9, swayAmp: 10, swayPeriod: 11000, swayPhase: Math.PI },
+      // Profil
+      { el: document.querySelector('.p-bubble-green'),  dx:  18, dy: -14, swayAmp: 0, swayPeriod: 0, swayPhase: 0 },
+      { el: document.querySelector('.p-bubble-pink'),   dx: -20, dy:  16, swayAmp: 0, swayPeriod: 0, swayPhase: 0 },
+      { el: document.querySelector('.p-bubble-cyan'),   dx: -14, dy: -16, swayAmp: 0, swayPeriod: 0, swayPhase: 0 },
+      { el: document.querySelector('.p-bubble-yellow'), dx:  16, dy:  14, swayAmp: 0, swayPeriod: 0, swayPhase: 0 },
     ]
       .filter((item) => item.el)
       .map((item) => ({ ...item, x: 0, y: 0 }));
@@ -408,16 +687,22 @@
 
     requestAnimationFrame(animate);
 
-    // 3. Tombol ganti bahasa ID / EN (saat ini untuk teks menu navbar)
+    // 3. Tombol ganti bahasa ID / EN (navbar + section profil)
     const langButtons = document.querySelectorAll('.lang-btn');
-    const navTextLinks = document.querySelectorAll('.nav-links a[data-id]');
+    const translatableEls = document.querySelectorAll('[data-id], [data-id-html]');
 
     langButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const lang = btn.dataset.lang;
         langButtons.forEach((b) => b.classList.toggle('active', b === btn));
-        navTextLinks.forEach((link) => {
-          link.textContent = lang === 'en' ? link.dataset.en : link.dataset.id;
+        translatableEls.forEach((el) => {
+          const htmlKey = lang === 'en' ? 'enHtml' : 'idHtml';
+          const textKey = lang === 'en' ? 'en' : 'id';
+          if (el.dataset[htmlKey]) {
+            el.innerHTML = el.dataset[htmlKey];
+          } else if (el.dataset[textKey]) {
+            el.textContent = el.dataset[textKey];
+          }
         });
       });
     });
