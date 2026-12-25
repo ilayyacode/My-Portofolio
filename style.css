@@ -545,11 +545,11 @@ body {
 
 /* Gerak berlawanan arah & beda durasi supaya terasa natural */
 .pill-year {
-  animation: pillSwayRight 1.5s ease-in-out infinite alternate;
+  animation: pillSwayRight 0.5s ease-in-out infinite alternate;
 }
 
 .pill-name {
-  animation: pillSwayLeft 1.5s ease-in-out infinite alternate;
+  animation: pillSwayLeft 0.4s ease-in-out infinite alternate;
 }
 /* =========================================================
    NAVBAR MINIMALIS
