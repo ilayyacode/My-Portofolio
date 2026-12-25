@@ -415,14 +415,11 @@
           box.classList.add('is-empty');
           return;
         }
-        const checkLoaded = () => box.classList.remove('is-empty');
-        const checkError = () => box.classList.add('is-empty');
-        if (img.complete) {
-          if (img.naturalWidth > 0) checkLoaded();
-          else checkError();
-        } else {
-          img.addEventListener('load', checkLoaded);
-          img.addEventListener('error', checkError);
+        img.removeAttribute('loading');
+        img.addEventListener('load', () => box.classList.remove('is-empty'));
+        img.addEventListener('error', () => box.classList.add('is-empty'));
+        if (img.complete && img.naturalWidth > 0) {
+          box.classList.remove('is-empty');
         }
       });
 
