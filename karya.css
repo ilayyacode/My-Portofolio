@@ -565,7 +565,8 @@ body.dark-mode .back-btn {
 }
 
 .media-box.is-empty img {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .media-box.is-empty::after {
