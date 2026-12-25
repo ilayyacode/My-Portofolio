@@ -545,11 +545,11 @@ body {
 
 /* Gerak berlawanan arah & beda durasi supaya terasa natural */
 .pill-year {
-  animation: pillSwayRight 4.5s ease-in-out infinite alternate;
+  animation: pillSwayRight 2.5s ease-in-out infinite alternate;
 }
 
 .pill-name {
-  animation: pillSwayLeft 5.5s ease-in-out infinite alternate;
+  animation: pillSwayLeft 3.5s ease-in-out infinite alternate;
 }
 /* =========================================================
    NAVBAR MINIMALIS
@@ -950,7 +950,7 @@ body.dark-mode .hero-fade-band { background: linear-gradient(180deg, #2D6266 0%,
   flex-direction: column;
   align-items: center;
   transform-origin: top center;
-  animation: lanyardSway 6s ease-in-out infinite;
+  animation: lanyardSway 3s ease-in-out infinite;
   z-index: 5;
   pointer-events: none;
 }
