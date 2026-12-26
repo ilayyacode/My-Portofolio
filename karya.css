@@ -1138,3 +1138,49 @@ body.dark-mode .fan-carousel.is-totem .phone-bezel {
     height: 7px;
   }
 }
+/* =========================================================
+   PENYESUAIAN FRAME HP 440 x 956 (Mixora & Sedari Pagi)
+   ========================================================= */
+body.page-dp .fan-carousel:not(.is-totem) .fan-stage {
+  height: 492px;
+}
+
+body.page-dp .fan-carousel:not(.is-totem) .fan-card {
+  width: 198px;
+  aspect-ratio: 440 / 956;
+  border-radius: 22px;
+}
+
+body.page-dp .fan-carousel:not(.is-totem) .fan-card .media-box {
+  border-radius: 22px;
+  border: none;
+}
+
+body.page-dp .fan-carousel:not(.is-totem) .phone-bezel {
+  width: 216px;
+  height: 448px;
+  border-width: 9px;
+  border-radius: 31px;
+}
+
+@media (max-width: 768px) {
+  body.page-dp .fan-carousel:not(.is-totem) .fan-stage {
+    height: 396px;
+  }
+
+  body.page-dp .fan-carousel:not(.is-totem) .fan-card {
+    width: 158px;
+    border-radius: 19px;
+  }
+
+  body.page-dp .fan-carousel:not(.is-totem) .fan-card .media-box {
+    border-radius: 19px;
+  }
+
+  body.page-dp .fan-carousel:not(.is-totem) .phone-bezel {
+    width: 172px;
+    height: 357px;
+    border-width: 7px;
+    border-radius: 26px;
+  }
+}
