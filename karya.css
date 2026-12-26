@@ -519,7 +519,7 @@ body.dark-mode .back-btn {
 
 .output-desc {
   margin: 0 0 22px;
-  max-width: 650px;
+  max-width: 100%;
   font-size: 15px;
   color: var(--text-muted);
 }
