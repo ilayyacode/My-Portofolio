@@ -1047,7 +1047,7 @@ body.dark-mode .back-btn {
   }
 }
 /* =========================================================
-   VARIANT TOTEM DIGITAL SIGNAGE (RS Fatmawati)
+   VARIANT TOTEM DIGITAL SIGNAGE 9:16 (RS Fatmawati)
    ========================================================= */
 .fan-carousel.is-totem .fan-stage {
   height: 550px;
@@ -1055,8 +1055,8 @@ body.dark-mode .back-btn {
 }
 
 .fan-carousel.is-totem .fan-card {
-  width: 192px;
-  aspect-ratio: 9 / 21;
+  width: 252px;
+  aspect-ratio: 9 / 16;
   border-radius: 8px;
 }
 
@@ -1065,7 +1065,8 @@ body.dark-mode .back-btn {
 }
 
 .fan-carousel.is-totem .phone-bezel {
-  width: 212px;
+  box-sizing: border-box;
+  width: 272px;
   height: 468px;
   border: 8px solid #1D2227;
   border-radius: 16px;
@@ -1085,7 +1086,7 @@ body.dark-mode .fan-carousel.is-totem .phone-bezel {
   left: 50%;
   top: calc(100% + 8px);
   transform: translateX(-50%);
-  width: 104px;
+  width: 130px;
   height: 18px;
   background: linear-gradient(180deg, #1D2227 0%, #2C343C 100%);
   border-radius: 0 0 4px 4px;
@@ -1097,7 +1098,7 @@ body.dark-mode .fan-carousel.is-totem .phone-bezel {
   left: 50%;
   top: calc(100% + 26px);
   transform: translateX(-50%);
-  width: 156px;
+  width: 196px;
   height: 8px;
   background: linear-gradient(180deg, #3A444E 0%, #1D2227 100%);
   border-radius: 999px;
@@ -1106,12 +1107,12 @@ body.dark-mode .fan-carousel.is-totem .phone-bezel {
 
 @media (max-width: 768px) {
   .fan-carousel.is-totem .fan-stage {
-    height: 446px;
+    height: 410px;
     padding-bottom: 28px;
   }
 
   .fan-carousel.is-totem .fan-card {
-    width: 154px;
+    width: 180px;
     border-radius: 7px;
   }
 
@@ -1120,21 +1121,21 @@ body.dark-mode .fan-carousel.is-totem .phone-bezel {
   }
 
   .fan-carousel.is-totem .phone-bezel {
-    width: 170px;
-    height: 376px;
+    width: 196px;
+    height: 336px;
     border-width: 6px;
     border-radius: 13px;
   }
 
   .fan-carousel.is-totem .phone-bezel::before {
     top: calc(100% + 6px);
-    width: 76px;
+    width: 94px;
     height: 14px;
   }
 
   .fan-carousel.is-totem .phone-bezel::after {
     top: calc(100% + 20px);
-    width: 120px;
+    width: 144px;
     height: 7px;
   }
 }
