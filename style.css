@@ -3070,3 +3070,31 @@ body.dark-mode a.kontak-row:hover {
   display: block !important;
   border-radius: inherit !important;
 }
+/* =========================================================
+   AUTO-FIT 1 BARIS UNTUK IKON SOFTWARE (8+ IKON)
+   ========================================================= */
+@media (min-width: 769px) {
+  .software-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sw-icon {
+    width: 68px;
+    height: 68px;
+  }
+
+  .sw-tile-dark {
+    border-radius: 15px;
+  }
+
+  .sw-tile-white {
+    border-radius: 12px;
+  }
+
+  .sw-name {
+    font-size: 13px;
+  }
+}
